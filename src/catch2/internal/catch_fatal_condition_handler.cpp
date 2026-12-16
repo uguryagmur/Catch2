@@ -35,6 +35,42 @@
 
 #include <algorithm>
 
+#if defined( CATCH_CONFIG_PARALLEL_THREADS )
+#    include <atomic>
+#endif
+
+#if defined( CATCH_CONFIG_PARALLEL_THREADS )
+
+namespace Catch {
+    namespace Detail {
+
+        namespace {
+            std::atomic<int>& fatalConditionHandlingSuppressionDepth() {
+                static std::atomic<int> depth{ 0 };
+                return depth;
+            }
+        } // namespace
+
+        void setFatalConditionHandlingSuppressed( bool suppressed ) {
+            auto& depth = fatalConditionHandlingSuppressionDepth();
+            if ( suppressed ) {
+                depth.fetch_add( 1 );
+                return;
+            }
+            int current = depth.load();
+            while ( current > 0 &&
+                    !depth.compare_exchange_weak( current, current - 1 ) ) {}
+        }
+
+        bool fatalConditionHandlingSuppressed() {
+            return fatalConditionHandlingSuppressionDepth().load() > 0;
+        }
+
+    } // namespace Detail
+} // namespace Catch
+
+#endif // CATCH_CONFIG_PARALLEL_THREADS
+
 #if !defined( CATCH_CONFIG_WINDOWS_SEH ) && !defined( CATCH_CONFIG_POSIX_SIGNALS )
 
 namespace Catch {
@@ -110,6 +146,9 @@ namespace Catch {
     // For MSVC, we reserve part of the stack memory for handling
     // memory overflow structured exception.
     FatalConditionHandler::FatalConditionHandler() {
+#    if defined( CATCH_CONFIG_PARALLEL_THREADS )
+        if ( Detail::fatalConditionHandlingSuppressed() ) { return; }
+#    endif
         ULONG guaranteeSize = static_cast<ULONG>(minStackSizeForErrors);
         if (!SetThreadStackGuarantee(&guaranteeSize)) {
             // We do not want to fully error out, because needing
@@ -126,11 +165,17 @@ namespace Catch {
 
 
     void FatalConditionHandler::engage_platform() {
+#    if defined( CATCH_CONFIG_PARALLEL_THREADS )
+        if ( Detail::fatalConditionHandlingSuppressed() ) { return; }
+#    endif
         // Register as a the top level exception filter.
         previousTopLevelExceptionFilter = SetUnhandledExceptionFilter(topLevelExceptionFilter);
     }
 
     void FatalConditionHandler::disengage_platform() noexcept {
+#    if defined( CATCH_CONFIG_PARALLEL_THREADS )
+        if ( Detail::fatalConditionHandlingSuppressed() ) { return; }
+#    endif
         if (SetUnhandledExceptionFilter(previousTopLevelExceptionFilter) != topLevelExceptionFilter) {
             Catch::cerr()
                 << "Unexpected SEH unhandled exception filter on disengage."
@@ -205,6 +250,9 @@ namespace Catch {
     }
 
     FatalConditionHandler::FatalConditionHandler() {
+#    if defined( CATCH_CONFIG_PARALLEL_THREADS )
+        if ( Detail::fatalConditionHandlingSuppressed() ) { return; }
+#    endif
         assert(!altStackMem && "Cannot initialize POSIX signal handler when one already exists");
         if (altStackSize == 0) {
             altStackSize = std::max(static_cast<size_t>(SIGSTKSZ), minStackSizeForErrors);
@@ -213,6 +261,9 @@ namespace Catch {
     }
 
     FatalConditionHandler::~FatalConditionHandler() {
+#    if defined( CATCH_CONFIG_PARALLEL_THREADS )
+        if ( Detail::fatalConditionHandlingSuppressed() ) { return; }
+#    endif
         delete[] altStackMem;
         // We signal that another instance can be constructed by zeroing
         // out the pointer.
@@ -220,6 +271,9 @@ namespace Catch {
     }
 
     void FatalConditionHandler::engage_platform() {
+#    if defined( CATCH_CONFIG_PARALLEL_THREADS )
+        if ( Detail::fatalConditionHandlingSuppressed() ) { return; }
+#    endif
         stack_t sigStack;
         sigStack.ss_sp = altStackMem;
         sigStack.ss_size = altStackSize;
@@ -240,6 +294,9 @@ namespace Catch {
 
 
     void FatalConditionHandler::disengage_platform() noexcept {
+#    if defined( CATCH_CONFIG_PARALLEL_THREADS )
+        if ( Detail::fatalConditionHandlingSuppressed() ) { return; }
+#    endif
         restorePreviousSignalHandlers();
     }
 

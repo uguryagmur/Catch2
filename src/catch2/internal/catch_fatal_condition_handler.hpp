@@ -8,9 +8,32 @@
 #ifndef CATCH_FATAL_CONDITION_HANDLER_HPP_INCLUDED
 #define CATCH_FATAL_CONDITION_HANDLER_HPP_INCLUDED
 
+#include <catch2/catch_user_config.hpp>
+
 #include <cassert>
 
 namespace Catch {
+
+#if defined( CATCH_CONFIG_PARALLEL_THREADS )
+    namespace Detail {
+        /**
+         * Controls whether FatalConditionHandler installs the platform-specific
+         * fatal error handler. When suppressed, the POSIX and Windows handler
+         * constructor, destructor, engage_platform and disengage_platform do
+         * nothing.
+         *
+         * Suppression nests: calling with `true` increments the suppression
+         * depth and calling with `false` decrements it, so an inner guard
+         * does not re-enable handling while an outer guard is still active.
+         *
+         * Precondition: the depth may only be changed while no
+         * FatalConditionHandler instance exists. The thread coordinator
+         * guarantees this.
+         */
+        void setFatalConditionHandlingSuppressed( bool suppressed );
+        bool fatalConditionHandlingSuppressed();
+    } // namespace Detail
+#endif
 
     /**
      * Wrapper for platform-specific fatal error (signals/SEH) handlers

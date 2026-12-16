@@ -71,6 +71,15 @@ namespace Detail {
             return "gmtime from provided timepoint has failed. This "
                    "happens e.g. with pre-1970 dates using Microsoft libc";
         }
+#elif defined( CATCH_CONFIG_PARALLEL_THREADS ) && \
+    !defined( CATCH_PLATFORM_WINDOWS )
+        std::tm timeInfoStorage = {};
+        if ( ::gmtime_r( &time, &timeInfoStorage ) == nullptr ) {
+            return "gmtime_r from provided timepoint has failed. This "
+                   "happens e.g. with dates outside the range supported by "
+                   "the platform";
+        }
+        std::tm* timeInfo = &timeInfoStorage;
 #else
         std::tm* timeInfo = std::gmtime( &time );
 #endif

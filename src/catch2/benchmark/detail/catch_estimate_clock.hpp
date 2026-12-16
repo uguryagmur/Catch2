@@ -15,11 +15,15 @@
 #include <catch2/benchmark/detail/catch_stats.hpp>
 #include <catch2/benchmark/detail/catch_measure.hpp>
 #include <catch2/benchmark/detail/catch_run_for_at_least.hpp>
+#include <catch2/catch_user_config.hpp>
 #include <catch2/internal/catch_unique_ptr.hpp>
 
 #include <algorithm>
 #include <vector>
 #include <cmath>
+#if defined( CATCH_CONFIG_PARALLEL_THREADS )
+#    include <mutex>
+#endif
 
 namespace Catch {
     namespace Benchmark {
@@ -105,8 +109,14 @@ namespace Catch {
 #    pragma clang diagnostic ignored "-Wexit-time-destructors"
 #endif
                 static Catch::Detail::unique_ptr<Environment> env;
+#if defined( CATCH_CONFIG_PARALLEL_THREADS )
+                static std::mutex envMutex;
+#endif
 #if defined(__clang__)
 #    pragma clang diagnostic pop
+#endif
+#if defined( CATCH_CONFIG_PARALLEL_THREADS )
+                std::lock_guard<std::mutex> lock( envMutex );
 #endif
                 if (env) {
                     return *env;

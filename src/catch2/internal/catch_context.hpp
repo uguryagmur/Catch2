@@ -15,6 +15,12 @@ namespace Catch {
     class IResultCapture;
     class IConfig;
 
+#if defined( CATCH_CONFIG_PARALLEL_THREADS )
+    namespace Detail {
+        class ScopedThreadContext;
+    }
+#endif
+
     class Context {
         IConfig const* m_config = nullptr;
         IResultCapture* m_resultCapture = nullptr;
@@ -22,6 +28,9 @@ namespace Catch {
         CATCH_EXPORT static Context currentContext;
         friend Context& getCurrentMutableContext();
         friend Context const& getCurrentContext();
+#if defined( CATCH_CONFIG_PARALLEL_THREADS )
+        friend class Detail::ScopedThreadContext;
+#endif
 
     public:
         constexpr IResultCapture* getResultCapture() const {
@@ -36,12 +45,33 @@ namespace Catch {
 
     Context& getCurrentMutableContext();
 
+#if defined( CATCH_CONFIG_PARALLEL_THREADS )
+    Context const& getCurrentContext();
+#else
     inline Context const& getCurrentContext() {
         return Context::currentContext;
     }
+#endif
 
     class SimplePcg32;
     SimplePcg32& sharedRng();
+
+#if defined( CATCH_CONFIG_PARALLEL_THREADS )
+    namespace Detail {
+        class ScopedThreadContext {
+            Context* m_previous = nullptr;
+            Context m_context;
+
+        public:
+            explicit ScopedThreadContext( IConfig const* config );
+            ~ScopedThreadContext();
+
+            ScopedThreadContext( ScopedThreadContext const& ) = delete;
+            ScopedThreadContext&
+            operator=( ScopedThreadContext const& ) = delete;
+        };
+    } // namespace Detail
+#endif
 }
 
 #endif // CATCH_CONTEXT_HPP_INCLUDED
