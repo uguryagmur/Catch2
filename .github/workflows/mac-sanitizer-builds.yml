@@ -17,24 +17,28 @@ jobs:
         std: [17]
         sanitizer: [thread, address]
         include:
+          # UBSan's vptr check probes memory through a pipe() in some
+          # sanitizer runtimes, which TSan reports as a data race.
           - sanitizer: thread
             preset: basic-tests
+            extra_flags: -fno-sanitize=vptr
             filter: -R ThreadSafetyTests
           - sanitizer: address
             preset: most-tests
+            extra_flags: ""
             filter:
 
     steps:
     - uses: actions/checkout@v6
 
     - name: Configure
-
       run: |
-        CFXXFLAGS=-fsanitize=${{matrix.sanitizer}},undefined
         cmake --preset ${{matrix.preset}} -GNinja \
               -DCMAKE_BUILD_TYPE=${{matrix.build_type}} \
               -DCMAKE_CXX_STANDARD=${{matrix.std}} \
-              -DCATCH_BUILD_EXTRA_TESTS=ON
+              -DCATCH_BUILD_EXTRA_TESTS=ON \
+              -DCMAKE_CXX_FLAGS="-fsanitize=${{matrix.sanitizer}},undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer ${{matrix.extra_flags}}" \
+              -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=${{matrix.sanitizer}},undefined ${{matrix.extra_flags}}"
 
     - name: Build
       run: cmake --build build
