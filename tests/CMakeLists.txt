@@ -83,6 +83,8 @@ set(TEST_SOURCES
   ${SELF_TEST_DIR}/IntrospectiveTests/Json.tests.cpp
   ${SELF_TEST_DIR}/IntrospectiveTests/ParallelFrames.tests.cpp
   ${SELF_TEST_DIR}/IntrospectiveTests/ParallelMessages.tests.cpp
+  ${SELF_TEST_DIR}/IntrospectiveTests/ParallelPrimitives.tests.cpp
+  ${SELF_TEST_DIR}/IntrospectiveTests/ParallelProcessHelpers.tests.cpp
   ${SELF_TEST_DIR}/IntrospectiveTests/ParallelRecording.tests.cpp
   ${SELF_TEST_DIR}/IntrospectiveTests/ParallelReplay.tests.cpp
   ${SELF_TEST_DIR}/IntrospectiveTests/Parse.tests.cpp

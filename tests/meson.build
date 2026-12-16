@@ -21,6 +21,8 @@ self_test_sources = files(
   'SelfTest/IntrospectiveTests/InternalBenchmark.tests.cpp',
   'SelfTest/IntrospectiveTests/ParallelFrames.tests.cpp',
   'SelfTest/IntrospectiveTests/ParallelMessages.tests.cpp',
+  'SelfTest/IntrospectiveTests/ParallelPrimitives.tests.cpp',
+  'SelfTest/IntrospectiveTests/ParallelProcessHelpers.tests.cpp',
   'SelfTest/IntrospectiveTests/ParallelRecording.tests.cpp',
   'SelfTest/IntrospectiveTests/ParallelReplay.tests.cpp',
   'SelfTest/IntrospectiveTests/Parse.tests.cpp',
