@@ -1,0 +1,57 @@
+Filters: [.stdout] [.stdout]
+Randomness seeded to: 1
+before failing check
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ParallelFixtures is a Catch2 v<version> host application.
+Run with -? for options
+
+-------------------------------------------------------------------------------
+stdout: failing check between prints
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: FAILED:
+  CHECK( 1 == 2 )
+
+after failing check
+printf full line
+printf partial -------------------------------------------------------------------------------
+stdout: printf partial
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: PASSED:
+  CHECK( 1 == 1 )
+
+stdout line one
+-------------------------------------------------------------------------------
+stdout: two sections
+  out
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: PASSED:
+  CHECK( 1 == 1 )
+
+-------------------------------------------------------------------------------
+stdout: two sections
+  err
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: PASSED:
+  CHECK( 2 == 2 )
+
+===============================================================================
+test cases: 3 | 2 passed | 1 failed
+assertions: 4 | 3 passed | 1 failed
+
+
+--- stderr ---
+fprintf full line
+fprintf partial stderr line one

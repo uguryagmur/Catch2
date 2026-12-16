@@ -128,6 +128,13 @@ After you check that the output difference is expected, you should
 run `tools/scripts/approve.py` to confirm them, and include these changes
 in your commit.
 
+The parallel integration tests keep their golden outputs in
+`tests/ParallelTests/Baselines`. Normal test runs only compare against
+them; after checking that an output change is expected, regenerate the
+baselines with
+`tests/TestScripts/testParallelCharacterization.py <ParallelFixtures> <output-dir> Goldens --approve`
+and include them in your commit.
+
 
 ## Writing documentation
 

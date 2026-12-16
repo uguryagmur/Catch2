@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="ParallelFixtures" errors="1" failures="9" skipped="2" tests="43" hostname="tbd" time="<duration>" timestamp="<timestamp>">
+    <properties>
+      <property name="random-seed" value="1"/>
+      <property name="filters" value="[fixture]"/>
+    </properties>
+    <testcase classname="ParallelFixtures.global" name="000 slow head" time="<duration>" status="run"/>
+    <testcase classname="ParallelFixtures.global" name="CHECK_THROWS and CHECK_NOTHROW" time="<duration>" status="run"/>
+    <testcase classname="ParallelFixtures.global" name="FAIL macro" time="<duration>" status="run">
+      <failure type="FAIL">
+FAILED:
+explicit failure
+at tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+      </failure>
+    </testcase>
+    <testcase classname="ParallelFixtures.ParallelFixtureBase" name="TEST_CASE_METHOD fixture" time="<duration>" status="run"/>
+    <testcase classname="ParallelFixtures.global" name="duplicate name" time="<duration>" status="run"/>
+    <testcase classname="ParallelFixtures.global" name="duplicate name" time="<duration>" status="run"/>
+    <testcase classname="ParallelFixtures.global" name="failing CHECK" time="<duration>" status="run">
+      <failure message="1 == 2" type="CHECK">
+FAILED:
+  CHECK( 1 == 2 )
+at tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+      </failure>
+    </testcase>
+    <testcase classname="ParallelFixtures.global" name="failing REQUIRE" time="<duration>" status="run">
+      <failure message="1 == 2" type="REQUIRE">
+FAILED:
+  REQUIRE( 1 == 2 )
+at tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+      </failure>
+    </testcase>
+    <testcase classname="ParallelFixtures.global" name="failure messages" time="<duration>" status="run"/>
+    <testcase classname="ParallelFixtures.global" name="generators random failing" time="<duration>" status="run">
+      <failure message="value == -1" type="CHECK">
+FAILED:
+  CHECK( value == -1 )
+with expansion:
+  694 (0x<hex digits>) == -1
+generated value = 694
+at tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+      </failure>
+    </testcase>
+    <testcase classname="ParallelFixtures.global" name="generators values" time="<duration>" status="run"/>
+    <testcase classname="ParallelFixtures.global" name="matchers" time="<duration>" status="run"/>
+    <testcase classname="ParallelFixtures.global" name="mayfail test" time="<duration>" status="run">
+      <skipped message="TEST_CASE tagged with !mayfail"/>
+      <failure message="1 == 2" type="CHECK">
+FAILED:
+  CHECK( 1 == 2 )
+at tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+      </failure>
+    </testcase>
+    <testcase classname="ParallelFixtures.global" name="nested and multi-partial sections" time="<duration>" status="run"/>
+    <testcase classname="ParallelFixtures.global" name="nested and multi-partial sections/outer one" time="<duration>" status="run"/>
+    <testcase classname="ParallelFixtures.global" name="nested and multi-partial sections/outer one/inner a" time="<duration>" status="run"/>
+    <testcase classname="ParallelFixtures.global" name="nested and multi-partial sections/outer one/inner b" time="<duration>" status="run"/>
+    <testcase classname="ParallelFixtures.global" name="nested and multi-partial sections/outer two" time="<duration>" status="run"/>
+    <testcase classname="ParallelFixtures.global" name="no assertions" time="<duration>" status="run"/>
+    <testcase classname="ParallelFixtures.global" name="order a 1" time="<duration>" status="run"/>
+    <testcase classname="ParallelFixtures.global" name="order a 2" time="<duration>" status="run"/>
+    <testcase classname="ParallelFixtures.global" name="order a 3" time="<duration>" status="run"/>
+    <testcase classname="ParallelFixtures.global" name="order b 1" time="<duration>" status="run"/>
+    <testcase classname="ParallelFixtures.global" name="order b 2" time="<duration>" status="run"/>
+    <testcase classname="ParallelFixtures.global" name="order b 3" time="<duration>" status="run"/>
+    <testcase classname="ParallelFixtures.global" name="passing CHECK and REQUIRE" time="<duration>" status="run"/>
+    <testcase classname="ParallelFixtures.global" name="shouldfail test" time="<duration>" status="run"/>
+    <testcase classname="ParallelFixtures.global" name="skipped 1" time="<duration>" status="run">
+      <skipped type="SKIP">
+SKIPPED
+skipped by fixture
+at tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+      </skipped>
+    </testcase>
+    <testcase classname="ParallelFixtures.global" name="skipped 2" time="<duration>" status="run">
+      <skipped type="SKIP">
+SKIPPED
+skipped by fixture with reason
+at tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+      </skipped>
+    </testcase>
+    <testcase classname="ParallelFixtures.global" name="special \, chars &quot;quoted&quot; [not a tag]" time="<duration>" status="run"/>
+    <testcase classname="ParallelFixtures.global" name="template test case - double" time="<duration>" status="run"/>
+    <testcase classname="ParallelFixtures.global" name="template test case - int" time="<duration>" status="run"/>
+    <testcase classname="ParallelFixtures.global" name="unexpected exception" time="<duration>" status="run">
+      <error type="TEST_CASE">
+FAILED:
+unexpected boom
+at tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+      </error>
+    </testcase>
+    <system-out/>
+    <system-err/>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- filters='[fixture]' rng-seed=1 -->
+<testExecutions version="1">
+  <file path="tests/ParallelTests/ParallelFixtureTests.cpp">
+    <testCase name="000 slow head" duration="<duration>"/>
+    <testCase name="CHECK_THROWS and CHECK_NOTHROW" duration="<duration>"/>
+    <testCase name="FAIL macro" duration="<duration>">
+      <failure message="FAIL()">
+FAILED:
+explicit failure
+at tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+      </failure>
+    </testCase>
+    <testCase name="TEST_CASE_METHOD fixture" duration="<duration>"/>
+    <testCase name="duplicate name" duration="<duration>"/>
+    <testCase name="duplicate name" duration="<duration>"/>
+    <testCase name="failing CHECK" duration="<duration>">
+      <failure message="CHECK(1 == 2)">
+FAILED:
+	CHECK( 1 == 2 )
+at tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+      </failure>
+    </testCase>
+    <testCase name="failing REQUIRE" duration="<duration>">
+      <failure message="REQUIRE(1 == 2)">
+FAILED:
+	REQUIRE( 1 == 2 )
+at tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+      </failure>
+    </testCase>
+    <testCase name="failure messages" duration="<duration>"/>
+    <testCase name="generators random failing" duration="<duration>">
+      <failure message="CHECK(value == -1)">
+FAILED:
+	CHECK( value == -1 )
+with expansion:
+	694 (0x<hex digits>) == -1
+generated value = 694
+at tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+      </failure>
+      <failure message="CHECK(value == -1)">
+FAILED:
+	CHECK( value == -1 )
+with expansion:
+	224 == -1
+generated value = 224
+at tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+      </failure>
+      <failure message="CHECK(value == -1)">
+FAILED:
+	CHECK( value == -1 )
+with expansion:
+	155 == -1
+generated value = 155
+at tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+      </failure>
+      <failure message="CHECK(value == -1)">
+FAILED:
+	CHECK( value == -1 )
+with expansion:
+	695 (0x<hex digits>) == -1
+generated value = 695
+at tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+      </failure>
+      <failure message="CHECK(value == -1)">
+FAILED:
+	CHECK( value == -1 )
+with expansion:
+	709 (0x<hex digits>) == -1
+generated value = 709
+at tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+      </failure>
+    </testCase>
+    <testCase name="generators values" duration="<duration>"/>
+    <testCase name="matchers" duration="<duration>"/>
+    <testCase name="mayfail test" duration="<duration>">
+      <skipped message="CHECK(1 == 2)">
+FAILED:
+	CHECK( 1 == 2 )
+at tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+      </skipped>
+    </testCase>
+    <testCase name="nested and multi-partial sections" duration="<duration>"/>
+    <testCase name="nested and multi-partial sections/outer one" duration="<duration>"/>
+    <testCase name="nested and multi-partial sections/outer one/inner a" duration="<duration>"/>
+    <testCase name="nested and multi-partial sections/outer one/inner b" duration="<duration>"/>
+    <testCase name="nested and multi-partial sections/outer two" duration="<duration>"/>
+    <testCase name="no assertions" duration="<duration>"/>
+    <testCase name="order a 1" duration="<duration>"/>
+    <testCase name="order a 2" duration="<duration>"/>
+    <testCase name="order a 3" duration="<duration>"/>
+    <testCase name="order b 1" duration="<duration>"/>
+    <testCase name="order b 2" duration="<duration>"/>
+    <testCase name="order b 3" duration="<duration>"/>
+    <testCase name="passing CHECK and REQUIRE" duration="<duration>"/>
+    <testCase name="shouldfail test" duration="<duration>"/>
+    <testCase name="skipped 1" duration="<duration>">
+      <skipped message="SKIP()">
+SKIPPED
+skipped by fixture
+at tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+      </skipped>
+    </testCase>
+    <testCase name="skipped 2" duration="<duration>">
+      <skipped message="SKIP()">
+SKIPPED
+skipped by fixture with reason
+at tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+      </skipped>
+    </testCase>
+    <testCase name="special \, chars &quot;quoted&quot; [not a tag]" duration="<duration>"/>
+    <testCase name="template test case - double" duration="<duration>"/>
+    <testCase name="template test case - int" duration="<duration>"/>
+    <testCase name="unexpected exception" duration="<duration>">
+      <error message="TEST_CASE()">
+FAILED:
+unexpected boom
+at tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+      </error>
+    </testCase>
+  </file>
+</testExecutions>

@@ -1,0 +1,42 @@
+Filters: [fixture]
+Randomness seeded to: 1
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ParallelFixtures is a Catch2 v<version> host application.
+Run with -? for options
+
+-------------------------------------------------------------------------------
+000 slow head
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: PASSED:
+  CHECK( 1 == 1 )
+
+-------------------------------------------------------------------------------
+CHECK_THROWS and CHECK_NOTHROW
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: PASSED:
+  CHECK_THROWS( throw std::runtime_error( "expected" ) )
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: PASSED:
+  CHECK_NOTHROW( static_cast<void>( 0 ) )
+
+-------------------------------------------------------------------------------
+FAIL macro
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: FAILED:
+explicitly with message:
+  explicit failure
+
+===============================================================================
+test cases: 3 | 2 passed | 1 failed
+assertions: 4 | 3 passed | 1 failed
+

@@ -1,0 +1,76 @@
+name: Linux Sanitizer Builds
+
+on: [push, pull_request]
+
+env:
+  CTEST_OUTPUT_ON_FAILURE: 1
+  CTEST_NO_TESTS_ACTION: error
+  UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - sanitizer: address
+            preset: most-tests
+            extra_flags: ""
+            cmake_configurations: ""
+          # UBSan's vptr check probes memory through a pipe() in older
+          # sanitizer runtimes, which TSan reports as a data race.
+          - sanitizer: thread
+            preset: basic-tests
+            extra_flags: -fno-sanitize=vptr
+            cmake_configurations: -DCATCH_CONFIG_THREAD_SAFE_ASSERTIONS=ON -DCATCH_CONFIG_PARALLEL_THREADS=ON
+
+    steps:
+    - uses: actions/checkout@v6
+
+    - name: Prepare environment
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y ninja-build clang-14
+
+    - name: Configure
+      run: |
+        cmake --preset ${{matrix.preset}} -GNinja \
+              -DCMAKE_BUILD_TYPE=Debug \
+              -DCMAKE_CXX_STANDARD=17 \
+              -DCMAKE_CXX_COMPILER=clang++-14 \
+              -DCATCH_BUILD_EXTRA_TESTS=ON \
+              -DCMAKE_CXX_FLAGS="-fsanitize=${{matrix.sanitizer}},undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer ${{matrix.extra_flags}}" \
+              -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=${{matrix.sanitizer}},undefined ${{matrix.extra_flags}}" \
+              ${{matrix.cmake_configurations}}
+
+    - name: Build
+      run: cmake --build build
+
+    - name: Test
+      run: ctest --test-dir build
+
+    - name: Verify installed package
+      if: matrix.sanitizer == 'thread'
+      run: |
+        cmake --install build --prefix "$PWD/install"
+        mkdir -p consumer
+        cat > consumer/CMakeLists.txt <<'EOF'
+        cmake_minimum_required(VERSION 3.16)
+        project(consumer CXX)
+        find_package(Catch2 3 REQUIRED)
+        add_executable(smoke main.cpp)
+        target_link_libraries(smoke PRIVATE Catch2::Catch2WithMain)
+        EOF
+        cat > consumer/main.cpp <<'EOF'
+        #include <catch2/catch_test_macros.hpp>
+        TEST_CASE( "smoke" ) { REQUIRE( 1 == 1 ); }
+        EOF
+        cmake -S consumer -B consumer/build -GNinja \
+              -DCMAKE_CXX_STANDARD=17 \
+              -DCMAKE_CXX_COMPILER=clang++-14 \
+              -DCMAKE_PREFIX_PATH="$PWD/install" \
+              -DCMAKE_CXX_FLAGS="-fsanitize=thread,undefined -fno-sanitize=vptr -fno-sanitize-recover=undefined -fno-omit-frame-pointer" \
+              -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=thread,undefined -fno-sanitize=vptr"
+        cmake --build consumer/build
+        ./consumer/build/smoke

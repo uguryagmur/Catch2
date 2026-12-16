@@ -1,0 +1,12 @@
+Tags for matching test cases:
+   1  [!mayfail]
+   1  [!shouldfail]
+   1  [dup-a]
+   1  [dup-b]
+  29  [fixture]
+   3  [order-a]
+   3  [order-b]
+  19  [passing]
+   2  [skipping]
+9 tags
+

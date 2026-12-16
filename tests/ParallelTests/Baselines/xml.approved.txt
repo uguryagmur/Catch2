@@ -1,0 +1,457 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Catch2TestRun name="ParallelFixtures" rng-seed="1" xml-format-version="3" catch2-version="<version>" filters="[fixture]">
+  <TestCase name="000 slow head" tags="[fixture][passing]" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+    <Expression success="true" type="CHECK" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      <Original>
+        1 == 1
+      </Original>
+      <Expanded>
+        1 == 1
+      </Expanded>
+    </Expression>
+    <OverallResult success="true" skips="0"/>
+  </TestCase>
+  <TestCase name="CHECK_THROWS and CHECK_NOTHROW" tags="[fixture][passing]" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+    <Expression success="true" type="CHECK_THROWS" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      <Original>
+        throw std::runtime_error( "expected" )
+      </Original>
+      <Expanded>
+        throw std::runtime_error( "expected" )
+      </Expanded>
+    </Expression>
+    <Expression success="true" type="CHECK_NOTHROW" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      <Original>
+        static_cast&lt;void>( 0 )
+      </Original>
+      <Expanded>
+        static_cast&lt;void>( 0 )
+      </Expanded>
+    </Expression>
+    <OverallResult success="true" skips="0"/>
+  </TestCase>
+  <TestCase name="FAIL macro" tags="[fixture]" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+    <Failure filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      explicit failure
+    </Failure>
+    <OverallResult success="false" skips="0"/>
+  </TestCase>
+  <TestCase name="TEST_CASE_METHOD fixture" tags="[fixture][passing]" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+    <Expression success="true" type="CHECK" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      <Original>
+        value == 7
+      </Original>
+      <Expanded>
+        7 == 7
+      </Expanded>
+    </Expression>
+    <OverallResult success="true" skips="0"/>
+  </TestCase>
+  <TestCase name="duplicate name" tags="[dup-a][fixture][passing]" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+    <Expression success="true" type="CHECK" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      <Original>
+        1 == 1
+      </Original>
+      <Expanded>
+        1 == 1
+      </Expanded>
+    </Expression>
+    <OverallResult success="true" skips="0"/>
+  </TestCase>
+  <TestCase name="duplicate name" tags="[dup-b][fixture][passing]" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+    <Expression success="true" type="CHECK" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      <Original>
+        2 == 2
+      </Original>
+      <Expanded>
+        2 == 2
+      </Expanded>
+    </Expression>
+    <OverallResult success="true" skips="0"/>
+  </TestCase>
+  <TestCase name="failing CHECK" tags="[fixture]" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+    <Expression success="false" type="CHECK" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      <Original>
+        1 == 2
+      </Original>
+      <Expanded>
+        1 == 2
+      </Expanded>
+    </Expression>
+    <OverallResult success="false" skips="0"/>
+  </TestCase>
+  <TestCase name="failing REQUIRE" tags="[fixture]" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+    <Expression success="false" type="REQUIRE" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      <Original>
+        1 == 2
+      </Original>
+      <Expanded>
+        1 == 2
+      </Expanded>
+    </Expression>
+    <OverallResult success="false" skips="0"/>
+  </TestCase>
+  <TestCase name="failure messages" tags="[fixture][passing]" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+    <Info filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      info message
+    </Info>
+    <Info filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      x := 42
+    </Info>
+    <Info filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      unscoped info message
+    </Info>
+    <Warning filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      warning message
+    </Warning>
+    <Info filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      info message
+    </Info>
+    <Info filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      x := 42
+    </Info>
+    <Info filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      unscoped info message
+    </Info>
+    <Expression success="true" type="CHECK" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      <Original>
+        x == 42
+      </Original>
+      <Expanded>
+        42 == 42
+      </Expanded>
+    </Expression>
+    <Info filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      info message
+    </Info>
+    <Info filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      x := 42
+    </Info>
+    <OverallResult success="true" skips="0"/>
+  </TestCase>
+  <TestCase name="generators random failing" tags="[fixture]" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+    <Info filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      generated value = 694
+    </Info>
+    <Expression success="false" type="CHECK" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      <Original>
+        value == -1
+      </Original>
+      <Expanded>
+        694 (0x<hex digits>) == -1
+      </Expanded>
+    </Expression>
+    <Info filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      generated value = 224
+    </Info>
+    <Expression success="false" type="CHECK" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      <Original>
+        value == -1
+      </Original>
+      <Expanded>
+        224 == -1
+      </Expanded>
+    </Expression>
+    <Info filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      generated value = 155
+    </Info>
+    <Expression success="false" type="CHECK" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      <Original>
+        value == -1
+      </Original>
+      <Expanded>
+        155 == -1
+      </Expanded>
+    </Expression>
+    <Info filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      generated value = 695
+    </Info>
+    <Expression success="false" type="CHECK" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      <Original>
+        value == -1
+      </Original>
+      <Expanded>
+        695 (0x<hex digits>) == -1
+      </Expanded>
+    </Expression>
+    <Info filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      generated value = 709
+    </Info>
+    <Expression success="false" type="CHECK" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      <Original>
+        value == -1
+      </Original>
+      <Expanded>
+        709 (0x<hex digits>) == -1
+      </Expanded>
+    </Expression>
+    <OverallResult success="false" skips="0"/>
+  </TestCase>
+  <TestCase name="generators values" tags="[fixture][passing]" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+    <Expression success="true" type="CHECK" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      <Original>
+        value > 0
+      </Original>
+      <Expanded>
+        1 > 0
+      </Expanded>
+    </Expression>
+    <Expression success="true" type="CHECK" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      <Original>
+        value > 0
+      </Original>
+      <Expanded>
+        2 > 0
+      </Expanded>
+    </Expression>
+    <Expression success="true" type="CHECK" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      <Original>
+        value > 0
+      </Original>
+      <Expanded>
+        3 > 0
+      </Expanded>
+    </Expression>
+    <OverallResult success="true" skips="0"/>
+  </TestCase>
+  <TestCase name="matchers" tags="[fixture][passing]" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+    <Expression success="true" type="CHECK_THAT" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      <Original>
+        text, ContainsSubstring( "world" )
+      </Original>
+      <Expanded>
+        "hello world" contains: "world"
+      </Expanded>
+    </Expression>
+    <Expression success="true" type="CHECK_THAT" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      <Original>
+        text, StartsWith( "hello" )
+      </Original>
+      <Expanded>
+        "hello world" starts with: "hello"
+      </Expanded>
+    </Expression>
+    <OverallResult success="true" skips="0"/>
+  </TestCase>
+  <TestCase name="mayfail test" tags="[!mayfail][fixture]" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+    <Expression success="false" type="CHECK" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      <Original>
+        1 == 2
+      </Original>
+      <Expanded>
+        1 == 2
+      </Expanded>
+    </Expression>
+    <OverallResult success="true" skips="0"/>
+  </TestCase>
+  <TestCase name="nested and multi-partial sections" tags="[fixture][passing]" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+    <Section name="outer one" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      <Expression success="true" type="CHECK" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+        <Original>
+          1 == 1
+        </Original>
+        <Expanded>
+          1 == 1
+        </Expanded>
+      </Expression>
+      <Section name="inner a" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+        <Expression success="true" type="CHECK" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+          <Original>
+            2 == 2
+          </Original>
+          <Expanded>
+            2 == 2
+          </Expanded>
+        </Expression>
+        <OverallResults successes="1" failures="0" expectedFailures="0" skipped="false"/>
+      </Section>
+      <OverallResults successes="2" failures="0" expectedFailures="0" skipped="false"/>
+    </Section>
+    <Section name="outer one" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      <Expression success="true" type="CHECK" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+        <Original>
+          1 == 1
+        </Original>
+        <Expanded>
+          1 == 1
+        </Expanded>
+      </Expression>
+      <Section name="inner b" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+        <Expression success="true" type="CHECK" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+          <Original>
+            3 == 3
+          </Original>
+          <Expanded>
+            3 == 3
+          </Expanded>
+        </Expression>
+        <OverallResults successes="1" failures="0" expectedFailures="0" skipped="false"/>
+      </Section>
+      <OverallResults successes="2" failures="0" expectedFailures="0" skipped="false"/>
+    </Section>
+    <Section name="outer two" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      <Expression success="true" type="CHECK" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+        <Original>
+          4 == 4
+        </Original>
+        <Expanded>
+          4 == 4
+        </Expanded>
+      </Expression>
+      <OverallResults successes="1" failures="0" expectedFailures="0" skipped="false"/>
+    </Section>
+    <OverallResult success="true" skips="0"/>
+  </TestCase>
+  <TestCase name="no assertions" tags="[fixture]" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+    <OverallResult success="false" skips="0"/>
+  </TestCase>
+  <TestCase name="order a 1" tags="[fixture][order-a][passing]" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+    <Expression success="true" type="CHECK" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      <Original>
+        1 == 1
+      </Original>
+      <Expanded>
+        1 == 1
+      </Expanded>
+    </Expression>
+    <OverallResult success="true" skips="0"/>
+  </TestCase>
+  <TestCase name="order a 2" tags="[fixture][order-a][passing]" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+    <Expression success="true" type="CHECK" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      <Original>
+        2 == 2
+      </Original>
+      <Expanded>
+        2 == 2
+      </Expanded>
+    </Expression>
+    <OverallResult success="true" skips="0"/>
+  </TestCase>
+  <TestCase name="order a 3" tags="[fixture][order-a][passing]" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+    <Expression success="true" type="CHECK" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      <Original>
+        3 == 3
+      </Original>
+      <Expanded>
+        3 == 3
+      </Expanded>
+    </Expression>
+    <OverallResult success="true" skips="0"/>
+  </TestCase>
+  <TestCase name="order b 1" tags="[fixture][order-b][passing]" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+    <Expression success="true" type="CHECK" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      <Original>
+        1 == 1
+      </Original>
+      <Expanded>
+        1 == 1
+      </Expanded>
+    </Expression>
+    <OverallResult success="true" skips="0"/>
+  </TestCase>
+  <TestCase name="order b 2" tags="[fixture][order-b][passing]" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+    <Expression success="true" type="CHECK" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      <Original>
+        2 == 2
+      </Original>
+      <Expanded>
+        2 == 2
+      </Expanded>
+    </Expression>
+    <OverallResult success="true" skips="0"/>
+  </TestCase>
+  <TestCase name="order b 3" tags="[fixture][order-b][passing]" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+    <Expression success="true" type="CHECK" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      <Original>
+        3 == 3
+      </Original>
+      <Expanded>
+        3 == 3
+      </Expanded>
+    </Expression>
+    <OverallResult success="true" skips="0"/>
+  </TestCase>
+  <TestCase name="passing CHECK and REQUIRE" tags="[fixture][passing]" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+    <Expression success="true" type="CHECK" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      <Original>
+        1 == 1
+      </Original>
+      <Expanded>
+        1 == 1
+      </Expanded>
+    </Expression>
+    <Expression success="true" type="REQUIRE" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      <Original>
+        2 == 2
+      </Original>
+      <Expanded>
+        2 == 2
+      </Expanded>
+    </Expression>
+    <OverallResult success="true" skips="0"/>
+  </TestCase>
+  <TestCase name="shouldfail test" tags="[!shouldfail][fixture]" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+    <Expression success="true" type="CHECK" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      <Original>
+        1 == 1
+      </Original>
+      <Expanded>
+        1 == 1
+      </Expanded>
+    </Expression>
+    <OverallResult success="false" skips="0"/>
+  </TestCase>
+  <TestCase name="skipped 1" tags="[fixture][skipping]" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+    <Skip filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      skipped by fixture
+    </Skip>
+    <OverallResult success="true" skips="1"/>
+  </TestCase>
+  <TestCase name="skipped 2" tags="[fixture][skipping]" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+    <Skip filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      skipped by fixture with reason
+    </Skip>
+    <OverallResult success="true" skips="1"/>
+  </TestCase>
+  <TestCase name="special \, chars &quot;quoted&quot; [not a tag]" tags="[fixture][passing]" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+    <Expression success="true" type="CHECK" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      <Original>
+        true
+      </Original>
+      <Expanded>
+        true
+      </Expanded>
+    </Expression>
+    <OverallResult success="true" skips="0"/>
+  </TestCase>
+  <TestCase name="template test case - double" tags="[fixture][passing]" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+    <Expression success="true" type="CHECK" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      <Original>
+        value > static_cast&lt;TestType>( 0 )
+      </Original>
+      <Expanded>
+        1.0 > 0.0
+      </Expanded>
+    </Expression>
+    <OverallResult success="true" skips="0"/>
+  </TestCase>
+  <TestCase name="template test case - int" tags="[fixture][passing]" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+    <Expression success="true" type="CHECK" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      <Original>
+        value > static_cast&lt;TestType>( 0 )
+      </Original>
+      <Expanded>
+        1 > 0
+      </Expanded>
+    </Expression>
+    <OverallResult success="true" skips="0"/>
+  </TestCase>
+  <TestCase name="unexpected exception" tags="[fixture]" filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+    <Exception filename="tests/ParallelTests/ParallelFixtureTests.cpp" line="<line>">
+      unexpected boom
+    </Exception>
+    <OverallResult success="false" skips="0"/>
+  </TestCase>
+  <OverallResults successes="30" failures="10" expectedFailures="1" skips="2"/>
+  <OverallResultsCases successes="19" failures="7" expectedFailures="1" skips="2"/>
+</Catch2TestRun>

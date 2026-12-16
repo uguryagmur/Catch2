@@ -658,6 +658,7 @@ set_tests_properties(ThreadSafetyTests::ScopedMessagesAndAssertions
   PROPERTIES
     PASS_REGULAR_EXPRESSION "assertions: 801 \\| 400 passed \\| 401 failed as expected"
     RUN_SERIAL ON
+    TIMEOUT 120
 )
 add_test(NAME ThreadSafetyTests::UnscopedMessagesAndAssertions
   COMMAND ThreadSafetyTests -r compact "Using unscoped messages in sibling threads"
@@ -666,6 +667,7 @@ set_tests_properties(ThreadSafetyTests::UnscopedMessagesAndAssertions
   PROPERTIES
     PASS_REGULAR_EXPRESSION "assertions: 401 \\| 401 failed as expected"
     RUN_SERIAL ON
+    TIMEOUT 120
 )
 
 add_executable(InfiniteGenerators ${TESTS_DIR}/X95-InfiniteGenerators.cpp)

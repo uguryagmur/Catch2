@@ -1,0 +1,29 @@
+:test-result: PASS 000 slow head
+:test-result: PASS CHECK_THROWS and CHECK_NOTHROW
+:test-result: FAIL FAIL macro
+:test-result: PASS TEST_CASE_METHOD fixture
+:test-result: PASS duplicate name
+:test-result: PASS duplicate name
+:test-result: FAIL failing CHECK
+:test-result: FAIL failing REQUIRE
+:test-result: PASS failure messages
+:test-result: FAIL generators random failing
+:test-result: PASS generators values
+:test-result: PASS matchers
+:test-result: XFAIL mayfail test
+:test-result: PASS nested and multi-partial sections
+:test-result: FAIL no assertions
+:test-result: PASS order a 1
+:test-result: PASS order a 2
+:test-result: PASS order a 3
+:test-result: PASS order b 1
+:test-result: PASS order b 2
+:test-result: PASS order b 3
+:test-result: PASS passing CHECK and REQUIRE
+:test-result: FAIL shouldfail test
+:test-result: SKIP skipped 1
+:test-result: SKIP skipped 2
+:test-result: PASS special \, chars "quoted" [not a tag]
+:test-result: PASS template test case - double
+:test-result: PASS template test case - int
+:test-result: FAIL unexpected exception

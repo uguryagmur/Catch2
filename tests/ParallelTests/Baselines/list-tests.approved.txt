@@ -1,0 +1,61 @@
+Matching test cases:
+  000 slow head
+      [fixture][passing]
+  CHECK_THROWS and CHECK_NOTHROW
+      [fixture][passing]
+  FAIL macro
+      [fixture]
+  TEST_CASE_METHOD fixture
+      [fixture][passing]
+  duplicate name
+      [dup-a][fixture][passing]
+  duplicate name
+      [dup-b][fixture][passing]
+  failing CHECK
+      [fixture]
+  failing REQUIRE
+      [fixture]
+  failure messages
+      [fixture][passing]
+  generators random failing
+      [fixture]
+  generators values
+      [fixture][passing]
+  matchers
+      [fixture][passing]
+  mayfail test
+      [!mayfail][fixture]
+  nested and multi-partial sections
+      [fixture][passing]
+  no assertions
+      [fixture]
+  order a 1
+      [fixture][order-a][passing]
+  order a 2
+      [fixture][order-a][passing]
+  order a 3
+      [fixture][order-a][passing]
+  order b 1
+      [fixture][order-b][passing]
+  order b 2
+      [fixture][order-b][passing]
+  order b 3
+      [fixture][order-b][passing]
+  passing CHECK and REQUIRE
+      [fixture][passing]
+  shouldfail test
+      [!shouldfail][fixture]
+  skipped 1
+      [fixture][skipping]
+  skipped 2
+      [fixture][skipping]
+  special \, chars "quoted" [not a tag]
+      [fixture][passing]
+  template test case - double
+      [fixture][passing]
+  template test case - int
+      [fixture][passing]
+  unexpected exception
+      [fixture]
+29 matching test cases
+

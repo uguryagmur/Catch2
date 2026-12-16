@@ -1,0 +1,90 @@
+# filters: [fixture]
+# rng-seed: 1
+# 000 slow head
+ok 1 - 1 == 1
+# CHECK_THROWS and CHECK_NOTHROW
+ok 2 - throw std::runtime_error( "expected" )
+# CHECK_THROWS and CHECK_NOTHROW
+ok 3 - static_cast<void>( 0 )
+# FAIL macro
+not ok 4 - explicitly with 1 message: 'explicit failure'
+# TEST_CASE_METHOD fixture
+ok 5 - value == 7 for: 7 == 7
+# duplicate name
+ok 6 - 1 == 1
+# duplicate name
+ok 7 - 2 == 2
+# failing CHECK
+not ok 8 - 1 == 2
+# failing REQUIRE
+not ok 9 - 1 == 2
+# failure messages
+warning 10 - 'info message' with 3 messages: 'x := 42' and 'unscoped info message' and 'warning message'
+# failure messages
+ok 11 - x == 42 for: 42 == 42 with 3 messages: 'info message' and 'x := 42' and 'unscoped info message'
+# failure messages
+ok 12 - with 3 messages: 'info message' and 'x := 42' and 'success message'
+# generators random failing
+not ok 13 - value == -1 for: 694 (0x<hex digits>) == -1 with 1 message: 'generated value = 694'
+# generators random failing
+not ok 14 - value == -1 for: 224 == -1 with 1 message: 'generated value = 224'
+# generators random failing
+not ok 15 - value == -1 for: 155 == -1 with 1 message: 'generated value = 155'
+# generators random failing
+not ok 16 - value == -1 for: 695 (0x<hex digits>) == -1 with 1 message: 'generated value = 695'
+# generators random failing
+not ok 17 - value == -1 for: 709 (0x<hex digits>) == -1 with 1 message: 'generated value = 709'
+# generators values
+ok 18 - value > 0 for: 1 > 0
+# generators values
+ok 19 - value > 0 for: 2 > 0
+# generators values
+ok 20 - value > 0 for: 3 > 0
+# matchers
+ok 21 - text, ContainsSubstring( "world" ) for: "hello world" contains: "world"
+# matchers
+ok 22 - text, StartsWith( "hello" ) for: "hello world" starts with: "hello"
+# mayfail test
+not ok 23 - 1 == 2
+# nested and multi-partial sections
+ok 24 - 1 == 1
+# nested and multi-partial sections
+ok 25 - 2 == 2
+# nested and multi-partial sections
+ok 26 - 1 == 1
+# nested and multi-partial sections
+ok 27 - 3 == 3
+# nested and multi-partial sections
+ok 28 - 4 == 4
+# order a 1
+ok 29 - 1 == 1
+# order a 2
+ok 30 - 2 == 2
+# order a 3
+ok 31 - 3 == 3
+# order b 1
+ok 32 - 1 == 1
+# order b 2
+ok 33 - 2 == 2
+# order b 3
+ok 34 - 3 == 3
+# passing CHECK and REQUIRE
+ok 35 - 1 == 1
+# passing CHECK and REQUIRE
+ok 36 - 2 == 2
+# shouldfail test
+ok 37 - 1 == 1
+# skipped 1
+ok 38 -  # SKIP 'skipped by fixture'
+# skipped 2
+ok 39 -  # SKIP 'skipped by fixture with reason'
+# special \, chars "quoted" [not a tag]
+ok 40 - true
+# template test case - double
+ok 41 - value > static_cast<TestType>( 0 ) for: 1.0 > 0.0
+# template test case - int
+ok 42 - value > static_cast<TestType>( 0 ) for: 1 > 0
+# unexpected exception
+not ok 43 - unexpected exception with message: 'unexpected boom'
+1..43
+

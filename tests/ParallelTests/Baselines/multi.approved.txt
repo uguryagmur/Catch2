@@ -1,0 +1,2441 @@
+===== console =====
+Filters: [fixture]
+Randomness seeded to: 1
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ParallelFixtures is a Catch2 v<version> host application.
+Run with -? for options
+
+-------------------------------------------------------------------------------
+000 slow head
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: PASSED:
+  CHECK( 1 == 1 )
+
+-------------------------------------------------------------------------------
+CHECK_THROWS and CHECK_NOTHROW
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: PASSED:
+  CHECK_THROWS( throw std::runtime_error( "expected" ) )
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: PASSED:
+  CHECK_NOTHROW( static_cast<void>( 0 ) )
+
+-------------------------------------------------------------------------------
+FAIL macro
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: FAILED:
+explicitly with message:
+  explicit failure
+
+-------------------------------------------------------------------------------
+TEST_CASE_METHOD fixture
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: PASSED:
+  CHECK( value == 7 )
+with expansion:
+  7 == 7
+
+-------------------------------------------------------------------------------
+duplicate name
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: PASSED:
+  CHECK( 1 == 1 )
+
+-------------------------------------------------------------------------------
+duplicate name
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: PASSED:
+  CHECK( 2 == 2 )
+
+-------------------------------------------------------------------------------
+failing CHECK
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: FAILED:
+  CHECK( 1 == 2 )
+
+-------------------------------------------------------------------------------
+failing REQUIRE
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: FAILED:
+  REQUIRE( 1 == 2 )
+
+-------------------------------------------------------------------------------
+failure messages
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: warning:
+  info message
+  x := 42
+  unscoped info message
+  warning message
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: PASSED:
+  CHECK( x == 42 )
+with expansion:
+  42 == 42
+with messages:
+  info message
+  x := 42
+  unscoped info message
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: PASSED:
+with messages:
+  info message
+  x := 42
+  success message
+
+-------------------------------------------------------------------------------
+generators random failing
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: FAILED:
+  CHECK( value == -1 )
+with expansion:
+  694 (0x<hex digits>) == -1
+with message:
+  generated value = 694
+
+-------------------------------------------------------------------------------
+generators random failing
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: FAILED:
+  CHECK( value == -1 )
+with expansion:
+  224 == -1
+with message:
+  generated value = 224
+
+-------------------------------------------------------------------------------
+generators random failing
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: FAILED:
+  CHECK( value == -1 )
+with expansion:
+  155 == -1
+with message:
+  generated value = 155
+
+-------------------------------------------------------------------------------
+generators random failing
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: FAILED:
+  CHECK( value == -1 )
+with expansion:
+  695 (0x<hex digits>) == -1
+with message:
+  generated value = 695
+
+-------------------------------------------------------------------------------
+generators random failing
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: FAILED:
+  CHECK( value == -1 )
+with expansion:
+  709 (0x<hex digits>) == -1
+with message:
+  generated value = 709
+
+-------------------------------------------------------------------------------
+generators values
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: PASSED:
+  CHECK( value > 0 )
+with expansion:
+  1 > 0
+
+-------------------------------------------------------------------------------
+generators values
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: PASSED:
+  CHECK( value > 0 )
+with expansion:
+  2 > 0
+
+-------------------------------------------------------------------------------
+generators values
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: PASSED:
+  CHECK( value > 0 )
+with expansion:
+  3 > 0
+
+-------------------------------------------------------------------------------
+matchers
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: PASSED:
+  CHECK_THAT( text, ContainsSubstring( "world" ) )
+with expansion:
+  "hello world" contains: "world"
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: PASSED:
+  CHECK_THAT( text, StartsWith( "hello" ) )
+with expansion:
+  "hello world" starts with: "hello"
+
+-------------------------------------------------------------------------------
+mayfail test
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: FAILED:
+  CHECK( 1 == 2 )
+
+-------------------------------------------------------------------------------
+nested and multi-partial sections
+  outer one
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: PASSED:
+  CHECK( 1 == 1 )
+
+-------------------------------------------------------------------------------
+nested and multi-partial sections
+  outer one
+  inner a
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: PASSED:
+  CHECK( 2 == 2 )
+
+-------------------------------------------------------------------------------
+nested and multi-partial sections
+  outer one
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: PASSED:
+  CHECK( 1 == 1 )
+
+-------------------------------------------------------------------------------
+nested and multi-partial sections
+  outer one
+  inner b
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: PASSED:
+  CHECK( 3 == 3 )
+
+-------------------------------------------------------------------------------
+nested and multi-partial sections
+  outer two
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: PASSED:
+  CHECK( 4 == 4 )
+
+-------------------------------------------------------------------------------
+no assertions
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+
+No assertions in test case 'no assertions'
+
+-------------------------------------------------------------------------------
+order a 1
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: PASSED:
+  CHECK( 1 == 1 )
+
+-------------------------------------------------------------------------------
+order a 2
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: PASSED:
+  CHECK( 2 == 2 )
+
+-------------------------------------------------------------------------------
+order a 3
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: PASSED:
+  CHECK( 3 == 3 )
+
+-------------------------------------------------------------------------------
+order b 1
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: PASSED:
+  CHECK( 1 == 1 )
+
+-------------------------------------------------------------------------------
+order b 2
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: PASSED:
+  CHECK( 2 == 2 )
+
+-------------------------------------------------------------------------------
+order b 3
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: PASSED:
+  CHECK( 3 == 3 )
+
+-------------------------------------------------------------------------------
+passing CHECK and REQUIRE
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: PASSED:
+  CHECK( 1 == 1 )
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: PASSED:
+  REQUIRE( 2 == 2 )
+
+-------------------------------------------------------------------------------
+shouldfail test
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: PASSED:
+  CHECK( 1 == 1 )
+
+-------------------------------------------------------------------------------
+skipped 1
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: SKIPPED:
+explicitly with message:
+  skipped by fixture
+
+-------------------------------------------------------------------------------
+skipped 2
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: SKIPPED:
+explicitly with message:
+  skipped by fixture with reason
+
+-------------------------------------------------------------------------------
+special \, chars "quoted" [not a tag]
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: PASSED:
+  CHECK( true )
+
+-------------------------------------------------------------------------------
+template test case - double
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: PASSED:
+  CHECK( value > static_cast<TestType>( 0 ) )
+with expansion:
+  1.0 > 0.0
+
+-------------------------------------------------------------------------------
+template test case - int
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: PASSED:
+  CHECK( value > static_cast<TestType>( 0 ) )
+with expansion:
+  1 > 0
+
+-------------------------------------------------------------------------------
+unexpected exception
+-------------------------------------------------------------------------------
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>
+...............................................................................
+
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: FAILED:
+due to unexpected exception with message:
+  unexpected boom
+
+===============================================================================
+test cases: 29 | 19 passed |  7 failed | 2 skipped | 1 failed as expected
+assertions: 41 | 30 passed | 10 failed | 1 failed as expected
+
+
+===== json =====
+{
+  "version": 2,
+  "metadata": {
+    "name": "ParallelFixtures",
+    "rng-seed": 1,
+    "catch2-version": "<version>",
+    "filters": "[fixture]"
+  },
+  "test-run": {
+    "test-cases": [
+      {
+        "test-info": {
+          "name": "000 slow head",
+          "source-location": {
+            "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+            "line": <line>
+          },
+          "tags": [
+            "fixture",
+            "passing"
+          ],
+          "properties": [
+          ]
+        },
+        "runs": [
+          {
+            "run-idx": 0,
+            "path": [
+              {
+                "kind": "section",
+                "name": "000 slow head",
+                "source-location": {
+                  "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                  "line": <line>
+                },
+                "path": [
+                  {
+                    "kind": "assertion",
+                    "source-location": {
+                      "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                      "line": <line>
+                    },
+                    "status": true
+                  }
+                ]
+              }
+            ],
+            "totals": {
+              "assertions": {
+                "passed": 1,
+                "failed": 0,
+                "fail-but-ok": 0,
+                "skipped": 0
+              }
+            }
+          }
+        ],
+        "totals": {
+          "assertions": {
+            "passed": 1,
+            "failed": 0,
+            "fail-but-ok": 0,
+            "skipped": 0
+          }
+        }
+      },
+      {
+        "test-info": {
+          "name": "CHECK_THROWS and CHECK_NOTHROW",
+          "source-location": {
+            "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+            "line": <line>
+          },
+          "tags": [
+            "fixture",
+            "passing"
+          ],
+          "properties": [
+          ]
+        },
+        "runs": [
+          {
+            "run-idx": 0,
+            "path": [
+              {
+                "kind": "section",
+                "name": "CHECK_THROWS and CHECK_NOTHROW",
+                "source-location": {
+                  "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                  "line": <line>
+                },
+                "path": [
+                  {
+                    "kind": "assertion",
+                    "source-location": {
+                      "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                      "line": <line>
+                    },
+                    "status": true
+                  },
+                  {
+                    "kind": "assertion",
+                    "source-location": {
+                      "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                      "line": <line>
+                    },
+                    "status": true
+                  }
+                ]
+              }
+            ],
+            "totals": {
+              "assertions": {
+                "passed": 2,
+                "failed": 0,
+                "fail-but-ok": 0,
+                "skipped": 0
+              }
+            }
+          }
+        ],
+        "totals": {
+          "assertions": {
+            "passed": 2,
+            "failed": 0,
+            "fail-but-ok": 0,
+            "skipped": 0
+          }
+        }
+      },
+      {
+        "test-info": {
+          "name": "FAIL macro",
+          "source-location": {
+            "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+            "line": <line>
+          },
+          "tags": [
+            "fixture"
+          ],
+          "properties": [
+          ]
+        },
+        "runs": [
+          {
+            "run-idx": 0,
+            "path": [
+              {
+                "kind": "section",
+                "name": "FAIL macro",
+                "source-location": {
+                  "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                  "line": <line>
+                },
+                "path": [
+                  {
+                    "kind": "assertion",
+                    "source-location": {
+                      "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                      "line": <line>
+                    },
+                    "status": false
+                  }
+                ]
+              }
+            ],
+            "totals": {
+              "assertions": {
+                "passed": 0,
+                "failed": 1,
+                "fail-but-ok": 0,
+                "skipped": 0
+              }
+            }
+          }
+        ],
+        "totals": {
+          "assertions": {
+            "passed": 0,
+            "failed": 1,
+            "fail-but-ok": 0,
+            "skipped": 0
+          }
+        }
+      },
+      {
+        "test-info": {
+          "name": "TEST_CASE_METHOD fixture",
+          "source-location": {
+            "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+            "line": <line>
+          },
+          "tags": [
+            "fixture",
+            "passing"
+          ],
+          "properties": [
+          ]
+        },
+        "runs": [
+          {
+            "run-idx": 0,
+            "path": [
+              {
+                "kind": "section",
+                "name": "TEST_CASE_METHOD fixture",
+                "source-location": {
+                  "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                  "line": <line>
+                },
+                "path": [
+                  {
+                    "kind": "assertion",
+                    "source-location": {
+                      "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                      "line": <line>
+                    },
+                    "status": true
+                  }
+                ]
+              }
+            ],
+            "totals": {
+              "assertions": {
+                "passed": 1,
+                "failed": 0,
+                "fail-but-ok": 0,
+                "skipped": 0
+              }
+            }
+          }
+        ],
+        "totals": {
+          "assertions": {
+            "passed": 1,
+            "failed": 0,
+            "fail-but-ok": 0,
+            "skipped": 0
+          }
+        }
+      },
+      {
+        "test-info": {
+          "name": "duplicate name",
+          "source-location": {
+            "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+            "line": <line>
+          },
+          "tags": [
+            "dup-a",
+            "fixture",
+            "passing"
+          ],
+          "properties": [
+          ]
+        },
+        "runs": [
+          {
+            "run-idx": 0,
+            "path": [
+              {
+                "kind": "section",
+                "name": "duplicate name",
+                "source-location": {
+                  "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                  "line": <line>
+                },
+                "path": [
+                  {
+                    "kind": "assertion",
+                    "source-location": {
+                      "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                      "line": <line>
+                    },
+                    "status": true
+                  }
+                ]
+              }
+            ],
+            "totals": {
+              "assertions": {
+                "passed": 1,
+                "failed": 0,
+                "fail-but-ok": 0,
+                "skipped": 0
+              }
+            }
+          }
+        ],
+        "totals": {
+          "assertions": {
+            "passed": 1,
+            "failed": 0,
+            "fail-but-ok": 0,
+            "skipped": 0
+          }
+        }
+      },
+      {
+        "test-info": {
+          "name": "duplicate name",
+          "source-location": {
+            "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+            "line": <line>
+          },
+          "tags": [
+            "dup-b",
+            "fixture",
+            "passing"
+          ],
+          "properties": [
+          ]
+        },
+        "runs": [
+          {
+            "run-idx": 0,
+            "path": [
+              {
+                "kind": "section",
+                "name": "duplicate name",
+                "source-location": {
+                  "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                  "line": <line>
+                },
+                "path": [
+                  {
+                    "kind": "assertion",
+                    "source-location": {
+                      "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                      "line": <line>
+                    },
+                    "status": true
+                  }
+                ]
+              }
+            ],
+            "totals": {
+              "assertions": {
+                "passed": 1,
+                "failed": 0,
+                "fail-but-ok": 0,
+                "skipped": 0
+              }
+            }
+          }
+        ],
+        "totals": {
+          "assertions": {
+            "passed": 1,
+            "failed": 0,
+            "fail-but-ok": 0,
+            "skipped": 0
+          }
+        }
+      },
+      {
+        "test-info": {
+          "name": "failing CHECK",
+          "source-location": {
+            "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+            "line": <line>
+          },
+          "tags": [
+            "fixture"
+          ],
+          "properties": [
+          ]
+        },
+        "runs": [
+          {
+            "run-idx": 0,
+            "path": [
+              {
+                "kind": "section",
+                "name": "failing CHECK",
+                "source-location": {
+                  "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                  "line": <line>
+                },
+                "path": [
+                  {
+                    "kind": "assertion",
+                    "source-location": {
+                      "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                      "line": <line>
+                    },
+                    "status": false
+                  }
+                ]
+              }
+            ],
+            "totals": {
+              "assertions": {
+                "passed": 0,
+                "failed": 1,
+                "fail-but-ok": 0,
+                "skipped": 0
+              }
+            }
+          }
+        ],
+        "totals": {
+          "assertions": {
+            "passed": 0,
+            "failed": 1,
+            "fail-but-ok": 0,
+            "skipped": 0
+          }
+        }
+      },
+      {
+        "test-info": {
+          "name": "failing REQUIRE",
+          "source-location": {
+            "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+            "line": <line>
+          },
+          "tags": [
+            "fixture"
+          ],
+          "properties": [
+          ]
+        },
+        "runs": [
+          {
+            "run-idx": 0,
+            "path": [
+              {
+                "kind": "section",
+                "name": "failing REQUIRE",
+                "source-location": {
+                  "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                  "line": <line>
+                },
+                "path": [
+                  {
+                    "kind": "assertion",
+                    "source-location": {
+                      "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                      "line": <line>
+                    },
+                    "status": false
+                  }
+                ]
+              }
+            ],
+            "totals": {
+              "assertions": {
+                "passed": 0,
+                "failed": 1,
+                "fail-but-ok": 0,
+                "skipped": 0
+              }
+            }
+          }
+        ],
+        "totals": {
+          "assertions": {
+            "passed": 0,
+            "failed": 1,
+            "fail-but-ok": 0,
+            "skipped": 0
+          }
+        }
+      },
+      {
+        "test-info": {
+          "name": "failure messages",
+          "source-location": {
+            "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+            "line": <line>
+          },
+          "tags": [
+            "fixture",
+            "passing"
+          ],
+          "properties": [
+          ]
+        },
+        "runs": [
+          {
+            "run-idx": 0,
+            "path": [
+              {
+                "kind": "section",
+                "name": "failure messages",
+                "source-location": {
+                  "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                  "line": <line>
+                },
+                "path": [
+                  {
+                    "kind": "assertion",
+                    "source-location": {
+                      "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                      "line": <line>
+                    },
+                    "status": true
+                  },
+                  {
+                    "kind": "assertion",
+                    "source-location": {
+                      "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                      "line": <line>
+                    },
+                    "status": true
+                  },
+                  {
+                    "kind": "assertion",
+                    "source-location": {
+                      "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                      "line": <line>
+                    },
+                    "status": true
+                  }
+                ]
+              }
+            ],
+            "totals": {
+              "assertions": {
+                "passed": 2,
+                "failed": 0,
+                "fail-but-ok": 0,
+                "skipped": 0
+              }
+            }
+          }
+        ],
+        "totals": {
+          "assertions": {
+            "passed": 2,
+            "failed": 0,
+            "fail-but-ok": 0,
+            "skipped": 0
+          }
+        }
+      },
+      {
+        "test-info": {
+          "name": "generators random failing",
+          "source-location": {
+            "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+            "line": <line>
+          },
+          "tags": [
+            "fixture"
+          ],
+          "properties": [
+          ]
+        },
+        "runs": [
+          {
+            "run-idx": 0,
+            "path": [
+              {
+                "kind": "section",
+                "name": "generators random failing",
+                "source-location": {
+                  "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                  "line": <line>
+                },
+                "path": [
+                  {
+                    "kind": "assertion",
+                    "source-location": {
+                      "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                      "line": <line>
+                    },
+                    "status": false
+                  }
+                ]
+              }
+            ],
+            "totals": {
+              "assertions": {
+                "passed": 0,
+                "failed": 1,
+                "fail-but-ok": 0,
+                "skipped": 0
+              }
+            }
+          },
+          {
+            "run-idx": 1,
+            "path": [
+              {
+                "kind": "section",
+                "name": "generators random failing",
+                "source-location": {
+                  "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                  "line": <line>
+                },
+                "path": [
+                  {
+                    "kind": "assertion",
+                    "source-location": {
+                      "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                      "line": <line>
+                    },
+                    "status": false
+                  }
+                ]
+              }
+            ],
+            "totals": {
+              "assertions": {
+                "passed": 0,
+                "failed": 1,
+                "fail-but-ok": 0,
+                "skipped": 0
+              }
+            }
+          },
+          {
+            "run-idx": 2,
+            "path": [
+              {
+                "kind": "section",
+                "name": "generators random failing",
+                "source-location": {
+                  "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                  "line": <line>
+                },
+                "path": [
+                  {
+                    "kind": "assertion",
+                    "source-location": {
+                      "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                      "line": <line>
+                    },
+                    "status": false
+                  }
+                ]
+              }
+            ],
+            "totals": {
+              "assertions": {
+                "passed": 0,
+                "failed": 1,
+                "fail-but-ok": 0,
+                "skipped": 0
+              }
+            }
+          },
+          {
+            "run-idx": 3,
+            "path": [
+              {
+                "kind": "section",
+                "name": "generators random failing",
+                "source-location": {
+                  "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                  "line": <line>
+                },
+                "path": [
+                  {
+                    "kind": "assertion",
+                    "source-location": {
+                      "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                      "line": <line>
+                    },
+                    "status": false
+                  }
+                ]
+              }
+            ],
+            "totals": {
+              "assertions": {
+                "passed": 0,
+                "failed": 1,
+                "fail-but-ok": 0,
+                "skipped": 0
+              }
+            }
+          },
+          {
+            "run-idx": 4,
+            "path": [
+              {
+                "kind": "section",
+                "name": "generators random failing",
+                "source-location": {
+                  "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                  "line": <line>
+                },
+                "path": [
+                  {
+                    "kind": "assertion",
+                    "source-location": {
+                      "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                      "line": <line>
+                    },
+                    "status": false
+                  }
+                ]
+              }
+            ],
+            "totals": {
+              "assertions": {
+                "passed": 0,
+                "failed": 1,
+                "fail-but-ok": 0,
+                "skipped": 0
+              }
+            }
+          }
+        ],
+        "totals": {
+          "assertions": {
+            "passed": 0,
+            "failed": 5,
+            "fail-but-ok": 0,
+            "skipped": 0
+          }
+        }
+      },
+      {
+        "test-info": {
+          "name": "generators values",
+          "source-location": {
+            "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+            "line": <line>
+          },
+          "tags": [
+            "fixture",
+            "passing"
+          ],
+          "properties": [
+          ]
+        },
+        "runs": [
+          {
+            "run-idx": 0,
+            "path": [
+              {
+                "kind": "section",
+                "name": "generators values",
+                "source-location": {
+                  "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                  "line": <line>
+                },
+                "path": [
+                  {
+                    "kind": "assertion",
+                    "source-location": {
+                      "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                      "line": <line>
+                    },
+                    "status": true
+                  }
+                ]
+              }
+            ],
+            "totals": {
+              "assertions": {
+                "passed": 1,
+                "failed": 0,
+                "fail-but-ok": 0,
+                "skipped": 0
+              }
+            }
+          },
+          {
+            "run-idx": 1,
+            "path": [
+              {
+                "kind": "section",
+                "name": "generators values",
+                "source-location": {
+                  "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                  "line": <line>
+                },
+                "path": [
+                  {
+                    "kind": "assertion",
+                    "source-location": {
+                      "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                      "line": <line>
+                    },
+                    "status": true
+                  }
+                ]
+              }
+            ],
+            "totals": {
+              "assertions": {
+                "passed": 1,
+                "failed": 0,
+                "fail-but-ok": 0,
+                "skipped": 0
+              }
+            }
+          },
+          {
+            "run-idx": 2,
+            "path": [
+              {
+                "kind": "section",
+                "name": "generators values",
+                "source-location": {
+                  "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                  "line": <line>
+                },
+                "path": [
+                  {
+                    "kind": "assertion",
+                    "source-location": {
+                      "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                      "line": <line>
+                    },
+                    "status": true
+                  }
+                ]
+              }
+            ],
+            "totals": {
+              "assertions": {
+                "passed": 1,
+                "failed": 0,
+                "fail-but-ok": 0,
+                "skipped": 0
+              }
+            }
+          }
+        ],
+        "totals": {
+          "assertions": {
+            "passed": 3,
+            "failed": 0,
+            "fail-but-ok": 0,
+            "skipped": 0
+          }
+        }
+      },
+      {
+        "test-info": {
+          "name": "matchers",
+          "source-location": {
+            "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+            "line": <line>
+          },
+          "tags": [
+            "fixture",
+            "passing"
+          ],
+          "properties": [
+          ]
+        },
+        "runs": [
+          {
+            "run-idx": 0,
+            "path": [
+              {
+                "kind": "section",
+                "name": "matchers",
+                "source-location": {
+                  "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                  "line": <line>
+                },
+                "path": [
+                  {
+                    "kind": "assertion",
+                    "source-location": {
+                      "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                      "line": <line>
+                    },
+                    "status": true
+                  },
+                  {
+                    "kind": "assertion",
+                    "source-location": {
+                      "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                      "line": <line>
+                    },
+                    "status": true
+                  }
+                ]
+              }
+            ],
+            "totals": {
+              "assertions": {
+                "passed": 2,
+                "failed": 0,
+                "fail-but-ok": 0,
+                "skipped": 0
+              }
+            }
+          }
+        ],
+        "totals": {
+          "assertions": {
+            "passed": 2,
+            "failed": 0,
+            "fail-but-ok": 0,
+            "skipped": 0
+          }
+        }
+      },
+      {
+        "test-info": {
+          "name": "mayfail test",
+          "source-location": {
+            "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+            "line": <line>
+          },
+          "tags": [
+            "!mayfail",
+            "fixture"
+          ],
+          "properties": [
+            "ok-to-fail"
+          ]
+        },
+        "runs": [
+          {
+            "run-idx": 0,
+            "path": [
+              {
+                "kind": "section",
+                "name": "mayfail test",
+                "source-location": {
+                  "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                  "line": <line>
+                },
+                "path": [
+                  {
+                    "kind": "assertion",
+                    "source-location": {
+                      "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                      "line": <line>
+                    },
+                    "status": false
+                  }
+                ]
+              }
+            ],
+            "totals": {
+              "assertions": {
+                "passed": 0,
+                "failed": 0,
+                "fail-but-ok": 1,
+                "skipped": 0
+              }
+            }
+          }
+        ],
+        "totals": {
+          "assertions": {
+            "passed": 0,
+            "failed": 0,
+            "fail-but-ok": 1,
+            "skipped": 0
+          }
+        }
+      },
+      {
+        "test-info": {
+          "name": "nested and multi-partial sections",
+          "source-location": {
+            "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+            "line": <line>
+          },
+          "tags": [
+            "fixture",
+            "passing"
+          ],
+          "properties": [
+          ]
+        },
+        "runs": [
+          {
+            "run-idx": 0,
+            "path": [
+              {
+                "kind": "section",
+                "name": "nested and multi-partial sections",
+                "source-location": {
+                  "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                  "line": <line>
+                },
+                "path": [
+                  {
+                    "kind": "section",
+                    "name": "outer one",
+                    "source-location": {
+                      "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                      "line": <line>
+                    },
+                    "path": [
+                      {
+                        "kind": "assertion",
+                        "source-location": {
+                          "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                          "line": <line>
+                        },
+                        "status": true
+                      },
+                      {
+                        "kind": "section",
+                        "name": "inner a",
+                        "source-location": {
+                          "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                          "line": <line>
+                        },
+                        "path": [
+                          {
+                            "kind": "assertion",
+                            "source-location": {
+                              "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                              "line": <line>
+                            },
+                            "status": true
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "totals": {
+              "assertions": {
+                "passed": 2,
+                "failed": 0,
+                "fail-but-ok": 0,
+                "skipped": 0
+              }
+            }
+          },
+          {
+            "run-idx": 1,
+            "path": [
+              {
+                "kind": "section",
+                "name": "nested and multi-partial sections",
+                "source-location": {
+                  "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                  "line": <line>
+                },
+                "path": [
+                  {
+                    "kind": "section",
+                    "name": "outer one",
+                    "source-location": {
+                      "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                      "line": <line>
+                    },
+                    "path": [
+                      {
+                        "kind": "assertion",
+                        "source-location": {
+                          "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                          "line": <line>
+                        },
+                        "status": true
+                      },
+                      {
+                        "kind": "section",
+                        "name": "inner b",
+                        "source-location": {
+                          "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                          "line": <line>
+                        },
+                        "path": [
+                          {
+                            "kind": "assertion",
+                            "source-location": {
+                              "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                              "line": <line>
+                            },
+                            "status": true
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "totals": {
+              "assertions": {
+                "passed": 2,
+                "failed": 0,
+                "fail-but-ok": 0,
+                "skipped": 0
+              }
+            }
+          },
+          {
+            "run-idx": 2,
+            "path": [
+              {
+                "kind": "section",
+                "name": "nested and multi-partial sections",
+                "source-location": {
+                  "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                  "line": <line>
+                },
+                "path": [
+                  {
+                    "kind": "section",
+                    "name": "outer two",
+                    "source-location": {
+                      "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                      "line": <line>
+                    },
+                    "path": [
+                      {
+                        "kind": "assertion",
+                        "source-location": {
+                          "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                          "line": <line>
+                        },
+                        "status": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "totals": {
+              "assertions": {
+                "passed": 1,
+                "failed": 0,
+                "fail-but-ok": 0,
+                "skipped": 0
+              }
+            }
+          }
+        ],
+        "totals": {
+          "assertions": {
+            "passed": 5,
+            "failed": 0,
+            "fail-but-ok": 0,
+            "skipped": 0
+          }
+        }
+      },
+      {
+        "test-info": {
+          "name": "no assertions",
+          "source-location": {
+            "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+            "line": <line>
+          },
+          "tags": [
+            "fixture"
+          ],
+          "properties": [
+          ]
+        },
+        "runs": [
+          {
+            "run-idx": 0,
+            "path": [
+              {
+                "kind": "section",
+                "name": "no assertions",
+                "source-location": {
+                  "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                  "line": <line>
+                },
+                "path": [
+                ]
+              }
+            ],
+            "totals": {
+              "assertions": {
+                "passed": 0,
+                "failed": 1,
+                "fail-but-ok": 0,
+                "skipped": 0
+              }
+            }
+          }
+        ],
+        "totals": {
+          "assertions": {
+            "passed": 0,
+            "failed": 1,
+            "fail-but-ok": 0,
+            "skipped": 0
+          }
+        }
+      },
+      {
+        "test-info": {
+          "name": "order a 1",
+          "source-location": {
+            "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+            "line": <line>
+          },
+          "tags": [
+            "fixture",
+            "order-a",
+            "passing"
+          ],
+          "properties": [
+          ]
+        },
+        "runs": [
+          {
+            "run-idx": 0,
+            "path": [
+              {
+                "kind": "section",
+                "name": "order a 1",
+                "source-location": {
+                  "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                  "line": <line>
+                },
+                "path": [
+                  {
+                    "kind": "assertion",
+                    "source-location": {
+                      "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                      "line": <line>
+                    },
+                    "status": true
+                  }
+                ]
+              }
+            ],
+            "totals": {
+              "assertions": {
+                "passed": 1,
+                "failed": 0,
+                "fail-but-ok": 0,
+                "skipped": 0
+              }
+            }
+          }
+        ],
+        "totals": {
+          "assertions": {
+            "passed": 1,
+            "failed": 0,
+            "fail-but-ok": 0,
+            "skipped": 0
+          }
+        }
+      },
+      {
+        "test-info": {
+          "name": "order a 2",
+          "source-location": {
+            "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+            "line": <line>
+          },
+          "tags": [
+            "fixture",
+            "order-a",
+            "passing"
+          ],
+          "properties": [
+          ]
+        },
+        "runs": [
+          {
+            "run-idx": 0,
+            "path": [
+              {
+                "kind": "section",
+                "name": "order a 2",
+                "source-location": {
+                  "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                  "line": <line>
+                },
+                "path": [
+                  {
+                    "kind": "assertion",
+                    "source-location": {
+                      "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                      "line": <line>
+                    },
+                    "status": true
+                  }
+                ]
+              }
+            ],
+            "totals": {
+              "assertions": {
+                "passed": 1,
+                "failed": 0,
+                "fail-but-ok": 0,
+                "skipped": 0
+              }
+            }
+          }
+        ],
+        "totals": {
+          "assertions": {
+            "passed": 1,
+            "failed": 0,
+            "fail-but-ok": 0,
+            "skipped": 0
+          }
+        }
+      },
+      {
+        "test-info": {
+          "name": "order a 3",
+          "source-location": {
+            "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+            "line": <line>
+          },
+          "tags": [
+            "fixture",
+            "order-a",
+            "passing"
+          ],
+          "properties": [
+          ]
+        },
+        "runs": [
+          {
+            "run-idx": 0,
+            "path": [
+              {
+                "kind": "section",
+                "name": "order a 3",
+                "source-location": {
+                  "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                  "line": <line>
+                },
+                "path": [
+                  {
+                    "kind": "assertion",
+                    "source-location": {
+                      "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                      "line": <line>
+                    },
+                    "status": true
+                  }
+                ]
+              }
+            ],
+            "totals": {
+              "assertions": {
+                "passed": 1,
+                "failed": 0,
+                "fail-but-ok": 0,
+                "skipped": 0
+              }
+            }
+          }
+        ],
+        "totals": {
+          "assertions": {
+            "passed": 1,
+            "failed": 0,
+            "fail-but-ok": 0,
+            "skipped": 0
+          }
+        }
+      },
+      {
+        "test-info": {
+          "name": "order b 1",
+          "source-location": {
+            "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+            "line": <line>
+          },
+          "tags": [
+            "fixture",
+            "order-b",
+            "passing"
+          ],
+          "properties": [
+          ]
+        },
+        "runs": [
+          {
+            "run-idx": 0,
+            "path": [
+              {
+                "kind": "section",
+                "name": "order b 1",
+                "source-location": {
+                  "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                  "line": <line>
+                },
+                "path": [
+                  {
+                    "kind": "assertion",
+                    "source-location": {
+                      "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                      "line": <line>
+                    },
+                    "status": true
+                  }
+                ]
+              }
+            ],
+            "totals": {
+              "assertions": {
+                "passed": 1,
+                "failed": 0,
+                "fail-but-ok": 0,
+                "skipped": 0
+              }
+            }
+          }
+        ],
+        "totals": {
+          "assertions": {
+            "passed": 1,
+            "failed": 0,
+            "fail-but-ok": 0,
+            "skipped": 0
+          }
+        }
+      },
+      {
+        "test-info": {
+          "name": "order b 2",
+          "source-location": {
+            "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+            "line": <line>
+          },
+          "tags": [
+            "fixture",
+            "order-b",
+            "passing"
+          ],
+          "properties": [
+          ]
+        },
+        "runs": [
+          {
+            "run-idx": 0,
+            "path": [
+              {
+                "kind": "section",
+                "name": "order b 2",
+                "source-location": {
+                  "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                  "line": <line>
+                },
+                "path": [
+                  {
+                    "kind": "assertion",
+                    "source-location": {
+                      "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                      "line": <line>
+                    },
+                    "status": true
+                  }
+                ]
+              }
+            ],
+            "totals": {
+              "assertions": {
+                "passed": 1,
+                "failed": 0,
+                "fail-but-ok": 0,
+                "skipped": 0
+              }
+            }
+          }
+        ],
+        "totals": {
+          "assertions": {
+            "passed": 1,
+            "failed": 0,
+            "fail-but-ok": 0,
+            "skipped": 0
+          }
+        }
+      },
+      {
+        "test-info": {
+          "name": "order b 3",
+          "source-location": {
+            "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+            "line": <line>
+          },
+          "tags": [
+            "fixture",
+            "order-b",
+            "passing"
+          ],
+          "properties": [
+          ]
+        },
+        "runs": [
+          {
+            "run-idx": 0,
+            "path": [
+              {
+                "kind": "section",
+                "name": "order b 3",
+                "source-location": {
+                  "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                  "line": <line>
+                },
+                "path": [
+                  {
+                    "kind": "assertion",
+                    "source-location": {
+                      "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                      "line": <line>
+                    },
+                    "status": true
+                  }
+                ]
+              }
+            ],
+            "totals": {
+              "assertions": {
+                "passed": 1,
+                "failed": 0,
+                "fail-but-ok": 0,
+                "skipped": 0
+              }
+            }
+          }
+        ],
+        "totals": {
+          "assertions": {
+            "passed": 1,
+            "failed": 0,
+            "fail-but-ok": 0,
+            "skipped": 0
+          }
+        }
+      },
+      {
+        "test-info": {
+          "name": "passing CHECK and REQUIRE",
+          "source-location": {
+            "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+            "line": <line>
+          },
+          "tags": [
+            "fixture",
+            "passing"
+          ],
+          "properties": [
+          ]
+        },
+        "runs": [
+          {
+            "run-idx": 0,
+            "path": [
+              {
+                "kind": "section",
+                "name": "passing CHECK and REQUIRE",
+                "source-location": {
+                  "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                  "line": <line>
+                },
+                "path": [
+                  {
+                    "kind": "assertion",
+                    "source-location": {
+                      "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                      "line": <line>
+                    },
+                    "status": true
+                  },
+                  {
+                    "kind": "assertion",
+                    "source-location": {
+                      "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                      "line": <line>
+                    },
+                    "status": true
+                  }
+                ]
+              }
+            ],
+            "totals": {
+              "assertions": {
+                "passed": 2,
+                "failed": 0,
+                "fail-but-ok": 0,
+                "skipped": 0
+              }
+            }
+          }
+        ],
+        "totals": {
+          "assertions": {
+            "passed": 2,
+            "failed": 0,
+            "fail-but-ok": 0,
+            "skipped": 0
+          }
+        }
+      },
+      {
+        "test-info": {
+          "name": "shouldfail test",
+          "source-location": {
+            "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+            "line": <line>
+          },
+          "tags": [
+            "!shouldfail",
+            "fixture"
+          ],
+          "properties": [
+            "ok-to-fail",
+            "expected-to-fail"
+          ]
+        },
+        "runs": [
+          {
+            "run-idx": 0,
+            "path": [
+              {
+                "kind": "section",
+                "name": "shouldfail test",
+                "source-location": {
+                  "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                  "line": <line>
+                },
+                "path": [
+                  {
+                    "kind": "assertion",
+                    "source-location": {
+                      "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                      "line": <line>
+                    },
+                    "status": true
+                  }
+                ]
+              }
+            ],
+            "totals": {
+              "assertions": {
+                "passed": 1,
+                "failed": 0,
+                "fail-but-ok": 0,
+                "skipped": 0
+              }
+            }
+          }
+        ],
+        "totals": {
+          "assertions": {
+            "passed": 1,
+            "failed": 1,
+            "fail-but-ok": 0,
+            "skipped": 0
+          }
+        }
+      },
+      {
+        "test-info": {
+          "name": "skipped 1",
+          "source-location": {
+            "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+            "line": <line>
+          },
+          "tags": [
+            "fixture",
+            "skipping"
+          ],
+          "properties": [
+          ]
+        },
+        "runs": [
+          {
+            "run-idx": 0,
+            "path": [
+              {
+                "kind": "section",
+                "name": "skipped 1",
+                "source-location": {
+                  "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                  "line": <line>
+                },
+                "path": [
+                  {
+                    "kind": "assertion",
+                    "source-location": {
+                      "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                      "line": <line>
+                    },
+                    "status": true
+                  }
+                ]
+              }
+            ],
+            "totals": {
+              "assertions": {
+                "passed": 0,
+                "failed": 0,
+                "fail-but-ok": 0,
+                "skipped": 1
+              }
+            }
+          }
+        ],
+        "totals": {
+          "assertions": {
+            "passed": 0,
+            "failed": 0,
+            "fail-but-ok": 0,
+            "skipped": 1
+          }
+        }
+      },
+      {
+        "test-info": {
+          "name": "skipped 2",
+          "source-location": {
+            "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+            "line": <line>
+          },
+          "tags": [
+            "fixture",
+            "skipping"
+          ],
+          "properties": [
+          ]
+        },
+        "runs": [
+          {
+            "run-idx": 0,
+            "path": [
+              {
+                "kind": "section",
+                "name": "skipped 2",
+                "source-location": {
+                  "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                  "line": <line>
+                },
+                "path": [
+                  {
+                    "kind": "assertion",
+                    "source-location": {
+                      "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                      "line": <line>
+                    },
+                    "status": true
+                  }
+                ]
+              }
+            ],
+            "totals": {
+              "assertions": {
+                "passed": 0,
+                "failed": 0,
+                "fail-but-ok": 0,
+                "skipped": 1
+              }
+            }
+          }
+        ],
+        "totals": {
+          "assertions": {
+            "passed": 0,
+            "failed": 0,
+            "fail-but-ok": 0,
+            "skipped": 1
+          }
+        }
+      },
+      {
+        "test-info": {
+          "name": "special \\, chars \"quoted\" [not a tag]",
+          "source-location": {
+            "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+            "line": <line>
+          },
+          "tags": [
+            "fixture",
+            "passing"
+          ],
+          "properties": [
+          ]
+        },
+        "runs": [
+          {
+            "run-idx": 0,
+            "path": [
+              {
+                "kind": "section",
+                "name": "special \\, chars \"quoted\" [not a tag]",
+                "source-location": {
+                  "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                  "line": <line>
+                },
+                "path": [
+                  {
+                    "kind": "assertion",
+                    "source-location": {
+                      "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                      "line": <line>
+                    },
+                    "status": true
+                  }
+                ]
+              }
+            ],
+            "totals": {
+              "assertions": {
+                "passed": 1,
+                "failed": 0,
+                "fail-but-ok": 0,
+                "skipped": 0
+              }
+            }
+          }
+        ],
+        "totals": {
+          "assertions": {
+            "passed": 1,
+            "failed": 0,
+            "fail-but-ok": 0,
+            "skipped": 0
+          }
+        }
+      },
+      {
+        "test-info": {
+          "name": "template test case - double",
+          "source-location": {
+            "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+            "line": <line>
+          },
+          "tags": [
+            "fixture",
+            "passing"
+          ],
+          "properties": [
+          ]
+        },
+        "runs": [
+          {
+            "run-idx": 0,
+            "path": [
+              {
+                "kind": "section",
+                "name": "template test case - double",
+                "source-location": {
+                  "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                  "line": <line>
+                },
+                "path": [
+                  {
+                    "kind": "assertion",
+                    "source-location": {
+                      "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                      "line": <line>
+                    },
+                    "status": true
+                  }
+                ]
+              }
+            ],
+            "totals": {
+              "assertions": {
+                "passed": 1,
+                "failed": 0,
+                "fail-but-ok": 0,
+                "skipped": 0
+              }
+            }
+          }
+        ],
+        "totals": {
+          "assertions": {
+            "passed": 1,
+            "failed": 0,
+            "fail-but-ok": 0,
+            "skipped": 0
+          }
+        }
+      },
+      {
+        "test-info": {
+          "name": "template test case - int",
+          "source-location": {
+            "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+            "line": <line>
+          },
+          "tags": [
+            "fixture",
+            "passing"
+          ],
+          "properties": [
+          ]
+        },
+        "runs": [
+          {
+            "run-idx": 0,
+            "path": [
+              {
+                "kind": "section",
+                "name": "template test case - int",
+                "source-location": {
+                  "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                  "line": <line>
+                },
+                "path": [
+                  {
+                    "kind": "assertion",
+                    "source-location": {
+                      "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                      "line": <line>
+                    },
+                    "status": true
+                  }
+                ]
+              }
+            ],
+            "totals": {
+              "assertions": {
+                "passed": 1,
+                "failed": 0,
+                "fail-but-ok": 0,
+                "skipped": 0
+              }
+            }
+          }
+        ],
+        "totals": {
+          "assertions": {
+            "passed": 1,
+            "failed": 0,
+            "fail-but-ok": 0,
+            "skipped": 0
+          }
+        }
+      },
+      {
+        "test-info": {
+          "name": "unexpected exception",
+          "source-location": {
+            "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+            "line": <line>
+          },
+          "tags": [
+            "fixture"
+          ],
+          "properties": [
+          ]
+        },
+        "runs": [
+          {
+            "run-idx": 0,
+            "path": [
+              {
+                "kind": "section",
+                "name": "unexpected exception",
+                "source-location": {
+                  "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                  "line": <line>
+                },
+                "path": [
+                  {
+                    "kind": "assertion",
+                    "source-location": {
+                      "filename": "tests/ParallelTests/ParallelFixtureTests.cpp",
+                      "line": <line>
+                    },
+                    "status": false
+                  }
+                ]
+              }
+            ],
+            "totals": {
+              "assertions": {
+                "passed": 0,
+                "failed": 1,
+                "fail-but-ok": 0,
+                "skipped": 0
+              }
+            }
+          }
+        ],
+        "totals": {
+          "assertions": {
+            "passed": 0,
+            "failed": 1,
+            "fail-but-ok": 0,
+            "skipped": 0
+          }
+        }
+      }
+    ],
+    "totals": {
+      "assertions": {
+        "passed": 30,
+        "failed": 10,
+        "fail-but-ok": 1,
+        "skipped": 2
+      },
+      "test-cases": {
+        "passed": 19,
+        "failed": 7,
+        "fail-but-ok": 1,
+        "skipped": 2
+      }
+    }
+  }
+}

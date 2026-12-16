@@ -1,0 +1,49 @@
+Filters: [fixture]
+RNG seed: 1
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: passed: 1 == 1
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: passed: throw std::runtime_error( "expected" )
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: passed: static_cast<void>( 0 )
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: failed: explicitly with 1 message: 'explicit failure'
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: passed: value == 7 for: 7 == 7
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: passed: 1 == 1
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: passed: 2 == 2
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: failed: 1 == 2
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: failed: 1 == 2
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: warning: 'info message' with 3 messages: 'x := 42' and 'unscoped info message' and 'warning message'
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: passed: x == 42 for: 42 == 42 with 3 messages: 'info message' and 'x := 42' and 'unscoped info message'
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: passed: with 3 messages: 'info message' and 'x := 42' and 'success message'
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: failed: value == -1 for: 694 (0x<hex digits>) == -1 with 1 message: 'generated value = 694'
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: failed: value == -1 for: 224 == -1 with 1 message: 'generated value = 224'
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: failed: value == -1 for: 155 == -1 with 1 message: 'generated value = 155'
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: failed: value == -1 for: 695 (0x<hex digits>) == -1 with 1 message: 'generated value = 695'
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: failed: value == -1 for: 709 (0x<hex digits>) == -1 with 1 message: 'generated value = 709'
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: passed: value > 0 for: 1 > 0
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: passed: value > 0 for: 2 > 0
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: passed: value > 0 for: 3 > 0
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: passed: text, ContainsSubstring( "world" ) for: "hello world" contains: "world"
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: passed: text, StartsWith( "hello" ) for: "hello world" starts with: "hello"
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: failed: 1 == 2
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: passed: 1 == 1
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: passed: 2 == 2
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: passed: 1 == 1
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: passed: 3 == 3
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: passed: 4 == 4
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: passed: 1 == 1
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: passed: 2 == 2
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: passed: 3 == 3
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: passed: 1 == 1
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: passed: 2 == 2
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: passed: 3 == 3
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: passed: 1 == 1
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: passed: 2 == 2
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: passed: 1 == 1
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: skipped: 'skipped by fixture'
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: skipped: 'skipped by fixture with reason'
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: passed: true
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: passed: value > static_cast<TestType>( 0 ) for: 1.0 > 0.0
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: passed: value > static_cast<TestType>( 0 ) for: 1 > 0
+tests/ParallelTests/ParallelFixtureTests.cpp:<line>: failed: unexpected exception with message: 'unexpected boom'
+test cases: 29 | 19 passed |  7 failed | 2 skipped | 1 failed as expected
+assertions: 41 | 30 passed | 10 failed | 1 failed as expected
+
+
