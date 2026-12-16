@@ -8,6 +8,7 @@
 [examples](#examples)<br>
 [`STATIC_REQUIRE` and `STATIC_CHECK`](#static_require-and-static_check)<br>
 [Fatal errors and multiple threads](#fatal-errors-and-multiple-threads)<br>
+[Parallel test execution and worker threads](#parallel-test-execution-and-worker-threads)<br>
 [Performance overhead](#performance-overhead)<br>
 
 > Thread safe assertions were introduced in Catch2 3.9.0
@@ -213,6 +214,37 @@ Structured Exceptions) and report something useful to the user. This
 always happened on a best-effort basis, but in presence of multiple
 threads and locks the chance of it working decreases. If this starts
 being an issue for you, [you can disable it](configuration.md#other-toggles).
+
+
+## Parallel test execution and worker threads
+
+Catch2 can run test cases in parallel on worker threads when built with
+both `CATCH_CONFIG_PARALLEL_THREADS` and
+`CATCH_CONFIG_THREAD_SAFE_ASSERTIONS`. Each worker thread runs its tests
+in a thread-local Catch2 context and with its own thread-local shared
+random generator, so assertions and `INFO`/`CAPTURE` messages in one
+worker do not interfere with another. If either option is missing, the
+thread backend is unavailable and `--parallel-mode auto` uses worker
+processes instead; see [parallel test execution](parallel-execution.md#top).
+
+Threads not owned by the parallel runner (for example threads spawned by
+a test itself) do not have a thread-local context bound and fall back to
+the process-wide context. In thread mode that context has no result
+capture bound, so an assertion made from such a sibling thread aborts the
+process rather than being attributed to the running test; tests that rely
+on concurrent assertions from sibling threads (X94-style tests) need
+`--parallel-mode processes`.
+
+In thread mode multiple test cases run concurrently inside one process,
+so any global or static state shared by your tests must be safe for
+concurrent access. Worker processes, in contrast, are separate address
+spaces.
+
+`StringMaker<float>::precision` and `StringMaker<double>::precision` are
+mutable global variables. Catch2 does not modify them during a run, but
+changing either of them while assertions are running in another thread is
+a data race and can produce inconsistent stringification. Set them before
+starting a parallel-threads run or synchronize access to them.
 
 
 ## Performance overhead

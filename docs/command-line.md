@@ -30,6 +30,7 @@
 [Filenames as tags](#filenames-as-tags)<br>
 [Override output colouring](#override-output-colouring)<br>
 [Test Sharding](#test-sharding)<br>
+[Parallel test execution](#parallel-test-execution)<br>
 [Allow running the binary without tests](#allow-running-the-binary-without-tests)<br>
 [Output verbosity](#output-verbosity)<br>
 [Create file to guard against silent early termination](#create-file-to-guard-against-silent-early-termination)<br>
@@ -76,6 +77,9 @@ Click one of the following links to take you straight to that option - or scroll
 <a href="#colour-mode">                                 `    --colour-mode`</a><br />
 <a href="#test-sharding">                               `    --shard-count`</a><br />
 <a href="#test-sharding">                               `    --shard-index`</a><br />
+<a href="#parallel-test-execution">                     `    --parallel`</a><br />
+<a href="#parallel-test-execution">                     `    --parallel-timeout`</a><br />
+<a href="#parallel-test-execution">                     `    --parallel-mode`</a><br />
 <a href=#no-tests-override>                             `    --allow-running-no-tests`</a><br />
 <a href=#output-verbosity>                              `    --verbosity`</a><br />
 
@@ -608,6 +612,35 @@ it is treated as an index of the shard to run._
 
 Sharding is useful when you want to split test execution across multiple
 processes, as is done with the [Bazel test sharding](https://docs.bazel.build/versions/main/test-encyclopedia.html#test-sharding).
+
+
+<a id="parallel-test-execution"></a>
+## Parallel test execution
+<pre>--parallel &lt;workers&gt;
+--parallel-timeout &lt;seconds&gt;
+--parallel-mode &lt;auto|processes|threads&gt;</pre>
+
+> Introduced in Catch2 X.Y.Z.
+
+`--parallel <workers>` runs the selected test cases in parallel using
+`<workers>` workers. The worker count must be between 1 and 1024;
+`--parallel 1` runs tests serially.
+
+`--parallel-timeout <seconds>` sets a per test case timeout for `--parallel`
+process workers. `0` means no timeout.
+
+`--parallel-mode <auto|processes|threads>` selects how `--parallel` runs
+tests. `auto` (the default) uses worker threads when the build supports
+them and the reporters, listeners and options allow it, and falls back to
+worker processes; `processes` forces worker processes, and `threads` forces
+worker threads.
+
+Worker threads require a build configured with
+[`CATCH_CONFIG_PARALLEL_THREADS`](configuration.md#parallel-test-execution-with-worker-threads)
+(which in turn requires `CATCH_CONFIG_THREAD_SAFE_ASSERTIONS`). See the
+[parallel execution documentation](parallel-execution.md#top) for the
+worker process/thread contracts, output guarantees, limits, and platform
+notes.
 
 
 <a id="no-tests-override"></a>

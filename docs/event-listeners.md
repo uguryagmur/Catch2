@@ -10,6 +10,15 @@ in-memory logs if they are not needed (the test case passed).
 Unlike reporters, each registered event listener is always active. Event
 listeners are always notified before reporter(s).
 
+During a parallel test run (`--parallel` with more than one worker), event
+listeners run in the coordinator, not in the worker processes or worker
+threads. The coordinator replays each test case's events into the listeners
+and reporters in the original test order, so listeners still receive the same
+event sequence as in a serial run. Listener state lives in the coordinator;
+static initialization and code before `Session::run` still runs in every
+process worker because each worker re-executes the binary, while thread-mode
+workers run in the coordinator process and share its memory.
+
 To write your own event listener, you should derive from `Catch::EventListenerBase`,
 as it provides empty stubs for all reporter events, allowing you to
 only override events you care for. Afterwards you have to register it

@@ -34,14 +34,24 @@ in parallel.
 <a id="parallel-tests"></a>
 ## Running tests in parallel
 
-There are multiple ways of running tests in parallel, with various level
-of structure. If you are using CMake and CTest, then we provide a helper
-function [`catch_discover_tests`](cmake-integration.md#automatic-test-registration)
+Catch2 can run the selected test cases of one test binary in parallel
+with `--parallel <workers>`. The default `auto` mode uses worker processes
+unless the binary was built with both `CATCH_CONFIG_PARALLEL_THREADS` and
+`CATCH_CONFIG_THREAD_SAFE_ASSERTIONS` and can use worker threads; builds
+with those options can also select worker threads explicitly. See
+[parallel test execution](parallel-execution.md#top) for the details,
+including the `auto` mode rules, timeouts, crash handling and limits.
+`--parallel` keeps the selected order and reproduces serial reporter output
+modulo timings, so it is usually the simplest way to speed up a slow test
+binary.
+
+There are also external ways of running tests in parallel. If you are
+using CMake and CTest, then we provide a helper function
+[`catch_discover_tests`](cmake-integration.md#automatic-test-registration)
 that registers each Catch2 `TEST_CASE` as a single CTest test, which
 is then run in a separate process. This is an easy way to set up parallel
 tests if you are already using CMake & CTest to run your tests, but you
 will lose the advantage of running tests in batches.
-
 
 Catch2 also supports [splitting tests in a binary into multiple
 shards](command-line.md#test-sharding). This can be used by any test

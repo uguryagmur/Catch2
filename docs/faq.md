@@ -53,13 +53,18 @@ without incrementing the major version number.
 
 ## Does Catch2 support running tests in parallel?
 
-Not natively, no. We see running tests in parallel as the job of an
-external test runner, that can also run them in separate processes,
-support test execution timeouts and so on.
+Yes. Pass `--parallel <workers>` with a value greater than `1` to run the
+selected test cases in parallel. In the default `auto` mode tests run in
+worker processes unless the binary was built with both
+`CATCH_CONFIG_PARALLEL_THREADS` and `CATCH_CONFIG_THREAD_SAFE_ASSERTIONS`
+and can use worker threads; those builds can also select worker threads.
+See [parallel test execution](parallel-execution.md#top) for the modes,
+limits and caveats.
 
-However, Catch2 provides some tools that make the job of external test
-runners easier. [See the relevant section in our page on best
-practices](usage-tips.md#parallel-tests).
+You can also run tests in parallel externally, for example by splitting
+a test binary into [shards](command-line.md#test-sharding) and running
+the shards in separate processes. [See the relevant section in our page
+on best practices](usage-tips.md#parallel-tests).
 
 
 ## Can I compile Catch2 into a dynamic library?

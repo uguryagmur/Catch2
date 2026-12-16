@@ -58,24 +58,27 @@ again.
 This section outlines some missing features, what is their status and their possible workarounds.
 
 ### Process isolation in a test
-Catch does not support running tests in isolated (forked) processes. While this might in the future, the fact that Windows does not support forking and only allows full-on process creation and the desire to keep code as similar as possible across platforms, mean that this is likely to take significant development time, that is not currently available.
+Catch2 does not provide isolated per-test processes. With `--parallel N`
+in worker-process mode, test cases are distributed across a reusable pool
+of worker processes, and each worker runs many test cases sequentially, so
+process-global state is not reset between tests. There is no option to
+fork a fresh process for every test case.
 
 
 ### Running multiple tests in parallel
 
-Catch2 keeps test execution in one process strictly serial, and there
-are no plans to change this. If you find yourself with a test suite
-that takes too long to run and you want to make it parallel, you have
-to run multiple processes side by side.
+Catch2 supports running the selected test cases of one binary in parallel
+with `--parallel <workers>`. The default `auto` mode uses worker processes
+unless the binary was built with both `CATCH_CONFIG_PARALLEL_THREADS` and
+`CATCH_CONFIG_THREAD_SAFE_ASSERTIONS` and can use worker threads; builds
+with those options can also select worker threads explicitly. See
+[parallel test execution](parallel-execution.md#top) for the modes, limits
+and caveats.
 
-There are 2 basic ways to do that,
-* you can split your tests into multiple binaries, and run those binaries
-  in parallel
-* you can run the same test binary multiple times, but run a different
-  subset of the tests in each process
-
-There are multiple ways to achieve the latter, the easiest way is to use
-[test sharding](command-line.md#test-sharding).
+You can still run multiple binaries in parallel, or run the same test
+binary multiple times with a different subset of the tests in each
+process. The easiest way to do the latter is to use [test
+sharding](command-line.md#test-sharding).
 
 
 ## 3rd party bugs

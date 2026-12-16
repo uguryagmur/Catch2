@@ -18,6 +18,7 @@
 [Overriding Catch's debug break (`-b`)](#overriding-catchs-debug-break--b)<br>
 [Static analysis support](#static-analysis-support)<br>
 [Thread safety in assertions (and messages)](#thread-safety-in-assertions-and-messages)<br>
+[Parallel test execution with worker threads](#parallel-test-execution-with-worker-threads)<br>
 
 Catch2 is designed to "just work" as much as possible, and most of the
 configuration options below are changed automatically during compilation,
@@ -334,6 +335,38 @@ defaults to non-thread-safe assertions.
 
 See [the documentation on thread safety in Catch2](thread-safety.md#top)
 for details on which macros are safe and other notes.
+
+
+<a id="parallel-test-execution-with-worker-threads"></a>
+## Parallel test execution with worker threads
+
+    CATCH_CONFIG_PARALLEL_THREADS  // enables the worker-thread backend for --parallel
+
+> Introduced in Catch2 X.Y.Z.
+
+`CATCH_CONFIG_PARALLEL_THREADS` enables Catch2's worker-thread backend
+for [`--parallel`](command-line.md#parallel-test-execution). It is off by
+default; without it, `--parallel-mode processes` and `--parallel-mode auto`
+use worker processes (on platforms that support them), and
+`--parallel-mode threads` reports an error.
+
+This option requires
+[`CATCH_CONFIG_THREAD_SAFE_ASSERTIONS`](#thread-safety-in-assertions-and-messages)
+to be enabled as well. Configuring Catch2 with
+`CATCH_CONFIG_PARALLEL_THREADS` without it fails with a CMake error, and
+the generated `catch_user_config.hpp` contains a matching `#error`.
+
+`CATCH_CONFIG_PARALLEL_THREADS` is only supported by Catch2's CMake build.
+When enabled, the CMake build requires the platform Threads library
+(`find_package(Threads REQUIRED)`) and links `Threads::Threads` into the
+Catch2 target. The Bazel build leaves `CATCH_CONFIG_PARALLEL_THREADS`
+undefined in its generated configuration header (there is no Bazel option
+for it), and the Meson build has no option to enable it, so the
+worker-thread backend is unavailable in those builds.
+
+See [parallel test execution](parallel-execution.md#top) for details on
+the modes, and [thread safety](thread-safety.md#top) for the interaction
+with assertion macros.
 
 
 ---

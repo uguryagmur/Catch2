@@ -26,6 +26,7 @@ Once you're up and running consider the following reference material.
 **Running:**
 * [Command line reference](command-line.md#top)
 * [Running specific section/generator](filtering-execution-path.md#top)
+* [Parallel test execution](parallel-execution.md#top)
 
 **Odds and ends:**
 * [Frequently Asked Questions (FAQ)](faq.md#top)
