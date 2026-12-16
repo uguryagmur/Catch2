@@ -218,6 +218,41 @@ namespace Catch {
             config.shardIndex = *parsedIndex;
             return ParserResult::ok( ParseResultType::Matched );
         };
+        auto const setParallelWorkers = [&]( std::string const& workers ) {
+            auto parsedWorkers = parseUInt( workers );
+            if ( !parsedWorkers ) {
+                return ParserResult::runtimeError(
+                    "Could not parse '" + workers + "' as parallel worker count" );
+            }
+            if ( *parsedWorkers < 1 || *parsedWorkers > 1024 ) {
+                return ParserResult::runtimeError(
+                    "Parallel worker count must be between 1 and 1024" );
+            }
+            config.parallelWorkers = *parsedWorkers;
+            return ParserResult::ok( ParseResultType::Matched );
+        };
+        auto const setParallelTimeout = [&]( std::string const& timeout ) {
+            auto parsedTimeout = parseUInt( timeout );
+            if ( !parsedTimeout ) {
+                return ParserResult::runtimeError(
+                    "Could not parse '" + timeout + "' as parallel timeout" );
+            }
+            config.parallelTimeoutSeconds = *parsedTimeout;
+            return ParserResult::ok( ParseResultType::Matched );
+        };
+        auto const setParallelMode = [&]( std::string const& mode ) {
+            if ( mode == "auto" ) {
+                config.parallelMode = ParallelMode::Auto;
+            } else if ( mode == "processes" ) {
+                config.parallelMode = ParallelMode::Processes;
+            } else if ( mode == "threads" ) {
+                config.parallelMode = ParallelMode::Threads;
+            } else {
+                return ParserResult::runtimeError(
+                    "Unrecognised parallel mode: '" + mode + '\'' );
+            }
+            return ParserResult::ok( ParseResultType::Matched );
+        };
 
         auto const setSectionFilter = [&]( std::string const& sectionFilter ) {
             config.pathFilters.emplace_back( PathFilter::For::Section, trim(sectionFilter) );
@@ -364,6 +399,15 @@ namespace Catch {
             | Opt( setShardIndex, "shard index" )
                 ["--shard-index"]
                 ( "index of the group of tests to execute (see --shard-count)" )
+            | Opt( setParallelWorkers, "workers" )
+                ["--parallel"]
+                ( "run test cases in parallel using this many workers (1 = serial)" )
+            | Opt( setParallelTimeout, "seconds" )
+                ["--parallel-timeout"]
+                ( "per test case timeout for --parallel process workers (0 = none)" )
+            | Opt( setParallelMode, "auto|processes|threads" )
+                ["--parallel-mode"]
+                ( "how --parallel runs tests" )
             | Opt( config.allowZeroTests )
                 ["--allow-running-no-tests"]
                 ( "Treat 'No tests run' as a success" )

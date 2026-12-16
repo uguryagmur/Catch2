@@ -18,6 +18,7 @@
 #include <catch2/internal/catch_reporter_spec_parser.hpp>
 
 #include <chrono>
+#include <cstdint>
 #include <map>
 #include <string>
 #include <vector>
@@ -43,6 +44,12 @@ namespace Catch {
                                 ProcessedReporterSpec const& rhs ) {
             return !( lhs == rhs );
         }
+    };
+
+    enum class ParallelMode : std::uint8_t {
+        Auto,
+        Processes,
+        Threads
     };
 
     struct ConfigData {
@@ -93,6 +100,10 @@ namespace Catch {
         bool useNewPathFilteringBehaviour = false;
 
         std::string prematureExitGuardFilePath;
+
+        unsigned int parallelWorkers = 0;
+        unsigned int parallelTimeoutSeconds = 0;
+        ParallelMode parallelMode = ParallelMode::Auto;
     };
 
 
@@ -138,6 +149,9 @@ namespace Catch {
         bool rngSeedWasFixed() const;
         unsigned int shardCount() const override;
         unsigned int shardIndex() const override;
+        unsigned int parallelWorkers() const;
+        unsigned int parallelTimeoutSeconds() const;
+        ParallelMode parallelMode() const;
         ColourMode defaultColourMode() const override;
         bool shouldDebugBreak() const override;
         int abortAfter() const override;

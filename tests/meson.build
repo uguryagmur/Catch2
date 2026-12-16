@@ -25,6 +25,7 @@ self_test_sources = files(
   'SelfTest/IntrospectiveTests/ParallelProcessHelpers.tests.cpp',
   'SelfTest/IntrospectiveTests/ParallelRecording.tests.cpp',
   'SelfTest/IntrospectiveTests/ParallelReplay.tests.cpp',
+  'SelfTest/IntrospectiveTests/ParallelScheduler.tests.cpp',
   'SelfTest/IntrospectiveTests/Parse.tests.cpp',
   'SelfTest/IntrospectiveTests/PartTracker.tests.cpp',
   'SelfTest/IntrospectiveTests/RandomNumberGeneration.tests.cpp',

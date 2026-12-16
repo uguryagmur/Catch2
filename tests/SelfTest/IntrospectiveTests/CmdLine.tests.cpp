@@ -504,6 +504,111 @@ TEST_CASE( "Parse rng seed in different formats", "[approvals][cli][rng-seed]" )
     }
 }
 
+TEST_CASE( "Parallel execution options", "[cli][parallel][approvals]" ) {
+    using namespace Catch::Matchers;
+
+    Catch::ConfigData config;
+    auto cli = Catch::makeCommandLineParser( config );
+
+    SECTION( "defaults" ) {
+        REQUIRE( cli.parse( { "test" } ) );
+        CHECK( config.parallelWorkers == 0 );
+        CHECK( config.parallelTimeoutSeconds == 0 );
+        CHECK( config.parallelMode == Catch::ParallelMode::Auto );
+
+        Catch::Config cfg( config );
+        CHECK( cfg.parallelWorkers() == 0 );
+        CHECK( cfg.parallelTimeoutSeconds() == 0 );
+        CHECK( cfg.parallelMode() == Catch::ParallelMode::Auto );
+    }
+
+    SECTION( "--parallel accepts worker counts in range" ) {
+        using workers_type = std::tuple<char const*, unsigned int>;
+        auto input = GENERATE( table<char const*, unsigned int>({
+            workers_type{ "1", 1 },
+            workers_type{ "4", 4 },
+            workers_type{ "1024", 1024 },
+        }) );
+        CAPTURE( std::get<0>( input ) );
+
+        REQUIRE( cli.parse( { "test", "--parallel", std::get<0>( input ) } ) );
+        CHECK( config.parallelWorkers == std::get<1>( input ) );
+
+        Catch::Config cfg( config );
+        CHECK( cfg.parallelWorkers() == std::get<1>( input ) );
+    }
+
+    SECTION( "--parallel rejects invalid worker counts" ) {
+        SECTION( "zero" ) {
+            auto result = cli.parse( { "test", "--parallel", "0" } );
+            CHECK_FALSE( result );
+            REQUIRE_THAT( result.errorMessage(),
+                          ContainsSubstring( "Parallel worker count must be between 1 and 1024" ) );
+        }
+        SECTION( "too large" ) {
+            auto result = cli.parse( { "test", "--parallel", "1025" } );
+            CHECK_FALSE( result );
+            REQUIRE_THAT( result.errorMessage(),
+                          ContainsSubstring( "Parallel worker count must be between 1 and 1024" ) );
+        }
+        SECTION( "not a number" ) {
+            auto result = cli.parse( { "test", "--parallel", "abc" } );
+            CHECK_FALSE( result );
+            REQUIRE_THAT( result.errorMessage(),
+                          ContainsSubstring( "Could not parse 'abc' as parallel worker count" ) );
+        }
+        SECTION( "negative" ) {
+            auto result = cli.parse( { "test", "--parallel=-1" } );
+            CHECK_FALSE( result );
+            REQUIRE_THAT( result.errorMessage(),
+                          ContainsSubstring( "Could not parse '-1' as parallel worker count" ) );
+        }
+    }
+
+    SECTION( "--parallel-timeout accepts unsigned values" ) {
+        SECTION( "zero disables timeout" ) {
+            REQUIRE( cli.parse( { "test", "--parallel-timeout", "0" } ) );
+            CHECK( config.parallelTimeoutSeconds == 0 );
+        }
+        SECTION( "positive timeout" ) {
+            REQUIRE( cli.parse( { "test", "--parallel-timeout", "30" } ) );
+            CHECK( config.parallelTimeoutSeconds == 30 );
+
+            Catch::Config cfg( config );
+            CHECK( cfg.parallelTimeoutSeconds() == 30 );
+        }
+        SECTION( "not a number" ) {
+            auto result = cli.parse( { "test", "--parallel-timeout", "x" } );
+            CHECK_FALSE( result );
+            REQUIRE_THAT( result.errorMessage(),
+                          ContainsSubstring( "Could not parse 'x' as parallel timeout" ) );
+        }
+    }
+
+    SECTION( "--parallel-mode accepts each mode" ) {
+        using mode_type = std::tuple<char const*, Catch::ParallelMode>;
+        auto input = GENERATE( table<char const*, Catch::ParallelMode>({
+            mode_type{ "auto", Catch::ParallelMode::Auto },
+            mode_type{ "processes", Catch::ParallelMode::Processes },
+            mode_type{ "threads", Catch::ParallelMode::Threads },
+        }) );
+        CAPTURE( std::get<0>( input ) );
+
+        REQUIRE( cli.parse( { "test", "--parallel-mode", std::get<0>( input ) } ) );
+        CHECK( config.parallelMode == std::get<1>( input ) );
+
+        Catch::Config cfg( config );
+        CHECK( cfg.parallelMode() == std::get<1>( input ) );
+    }
+
+    SECTION( "--parallel-mode is case-sensitive" ) {
+        auto result = cli.parse( { "test", "--parallel-mode", "Threads" } );
+        CHECK_FALSE( result );
+        REQUIRE_THAT( result.errorMessage(),
+                      ContainsSubstring( "Unrecognised parallel mode: 'Threads'" ) );
+    }
+}
+
 TEST_CASE( "Parsing path filter specs",
            "[cli][section-spec]" ) {
     using Catch::PathFilter;

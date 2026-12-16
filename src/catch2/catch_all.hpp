@@ -88,10 +88,14 @@
 #include <catch2/internal/catch_noncopyable.hpp>
 #include <catch2/internal/catch_optional.hpp>
 #include <catch2/internal/catch_output_redirect.hpp>
+#include <catch2/internal/catch_parallel_coordinator.hpp>
 #include <catch2/internal/catch_parallel_messages.hpp>
 #include <catch2/internal/catch_parallel_process.hpp>
 #include <catch2/internal/catch_parallel_record.hpp>
 #include <catch2/internal/catch_parallel_replay.hpp>
+#include <catch2/internal/catch_parallel_runner.hpp>
+#include <catch2/internal/catch_parallel_scheduler.hpp>
+#include <catch2/internal/catch_parallel_threads.hpp>
 #include <catch2/internal/catch_parallel_wire.hpp>
 #include <catch2/internal/catch_parallel_worker.hpp>
 #include <catch2/internal/catch_parse_numbers.hpp>

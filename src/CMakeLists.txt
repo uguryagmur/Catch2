@@ -108,10 +108,14 @@ set(IMPL_HEADERS
   ${SOURCES_DIR}/internal/catch_noncopyable.hpp
   ${SOURCES_DIR}/internal/catch_optional.hpp
   ${SOURCES_DIR}/internal/catch_output_redirect.hpp
+  ${SOURCES_DIR}/internal/catch_parallel_coordinator.hpp
   ${SOURCES_DIR}/internal/catch_parallel_messages.hpp
   ${SOURCES_DIR}/internal/catch_parallel_process.hpp
   ${SOURCES_DIR}/internal/catch_parallel_record.hpp
   ${SOURCES_DIR}/internal/catch_parallel_replay.hpp
+  ${SOURCES_DIR}/internal/catch_parallel_runner.hpp
+  ${SOURCES_DIR}/internal/catch_parallel_scheduler.hpp
+  ${SOURCES_DIR}/internal/catch_parallel_threads.hpp
   ${SOURCES_DIR}/internal/catch_parallel_wire.hpp
   ${SOURCES_DIR}/internal/catch_parallel_worker.hpp
   ${SOURCES_DIR}/internal/catch_parse_numbers.hpp
@@ -201,10 +205,14 @@ set(IMPL_SOURCES
   ${SOURCES_DIR}/internal/catch_list.cpp
   ${SOURCES_DIR}/internal/catch_message_info.cpp
   ${SOURCES_DIR}/internal/catch_output_redirect.cpp
+  ${SOURCES_DIR}/internal/catch_parallel_coordinator.cpp
   ${SOURCES_DIR}/internal/catch_parallel_messages.cpp
   ${SOURCES_DIR}/internal/catch_parallel_process.cpp
   ${SOURCES_DIR}/internal/catch_parallel_record.cpp
   ${SOURCES_DIR}/internal/catch_parallel_replay.cpp
+  ${SOURCES_DIR}/internal/catch_parallel_runner.cpp
+  ${SOURCES_DIR}/internal/catch_parallel_scheduler.cpp
+  ${SOURCES_DIR}/internal/catch_parallel_threads.cpp
   ${SOURCES_DIR}/internal/catch_parallel_wire.cpp
   ${SOURCES_DIR}/internal/catch_parallel_worker.cpp
   ${SOURCES_DIR}/internal/catch_parse_numbers.cpp

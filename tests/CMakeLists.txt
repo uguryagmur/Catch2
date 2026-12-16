@@ -87,6 +87,7 @@ set(TEST_SOURCES
   ${SELF_TEST_DIR}/IntrospectiveTests/ParallelProcessHelpers.tests.cpp
   ${SELF_TEST_DIR}/IntrospectiveTests/ParallelRecording.tests.cpp
   ${SELF_TEST_DIR}/IntrospectiveTests/ParallelReplay.tests.cpp
+  ${SELF_TEST_DIR}/IntrospectiveTests/ParallelScheduler.tests.cpp
   ${SELF_TEST_DIR}/IntrospectiveTests/Parse.tests.cpp
   ${SELF_TEST_DIR}/IntrospectiveTests/PartTracker.tests.cpp
   ${SELF_TEST_DIR}/IntrospectiveTests/RandomNumberGeneration.tests.cpp

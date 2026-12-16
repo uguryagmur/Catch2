@@ -25,8 +25,12 @@
 #include <catch2/internal/catch_move_and_forward.hpp>
 #include <catch2/internal/catch_stdstreams.hpp>
 #include <catch2/internal/catch_istream.hpp>
+#include <catch2/internal/catch_parallel_process.hpp>
+#include <catch2/internal/catch_parallel_runner.hpp>
+#include <catch2/internal/catch_parallel_worker.hpp>
 
 #include <cassert>
+#include <csignal>
 #include <cstdio>
 #include <cstdlib>
 #include <exception>
@@ -75,6 +79,37 @@ namespace Catch {
             return multi;
         }
 
+        void buildTestList( Config const& config,
+                            std::vector<TestCaseHandle const*>& tests,
+                            TestSpec::Matches& matches ) {
+            // Note that we are working with pointers into this vector
+            // of sorted test cases, so sorting/unique-ing the pointers
+            // keeps the user-specified order.
+            auto const& allTestCases = getAllTestCasesSorted(config);
+            auto const& testSpec = config.testSpec();
+            tests.reserve( allTestCases.size() );
+            if ( !testSpec.hasFilters() ) {
+                for ( auto const& test : allTestCases ) {
+                    if ( !test.getTestCaseInfo().isHidden() ) {
+                        tests.push_back( &test );
+                    }
+                }
+            } else {
+                matches = testSpec.matchesByFilter( allTestCases, config );
+                for ( auto const& match : matches ) {
+                    tests.insert( tests.end(),
+                                  match.tests.begin(),
+                                  match.tests.end() );
+                }
+                std::sort( tests.begin(), tests.end() );
+                tests.erase(
+                    std::unique( tests.begin(), tests.end() ),
+                    tests.end() );
+            }
+
+            tests = createShard(CATCH_MOVE(tests), config.shardCount(), config.shardIndex());
+        }
+
         class TestGroup {
         public:
             explicit TestGroup(IEventListenerPtr&& reporter, Config const* config):
@@ -85,32 +120,7 @@ namespace Catch {
                 assert( m_config->testSpec().getInvalidSpecs().empty() &&
                         "Invalid test specs should be handled before running tests" );
 
-                // Note that we are working with pointers into this vector
-                // of sorted test cases, so sorting/unique-ing the pointers
-                // keeps the user-specified order.
-                auto const& allTestCases = getAllTestCasesSorted(*m_config);
-                auto const& testSpec = m_config->testSpec();
-                m_tests.reserve( allTestCases.size() );
-                if ( !testSpec.hasFilters() ) {
-                    for ( auto const& test : allTestCases ) {
-                        if ( !test.getTestCaseInfo().isHidden() ) {
-                            m_tests.push_back( &test );
-                        }
-                    }
-                } else {
-                    m_matches = testSpec.matchesByFilter( allTestCases, *m_config );
-                    for ( auto const& match : m_matches ) {
-                        m_tests.insert( m_tests.end(),
-                                        match.tests.begin(),
-                                        match.tests.end() );
-                    }
-                    std::sort( m_tests.begin(), m_tests.end() );
-                    m_tests.erase(
-                        std::unique( m_tests.begin(), m_tests.end() ),
-                        m_tests.end() );
-                }
-
-                m_tests = createShard(CATCH_MOVE(m_tests), m_config->shardCount(), m_config->shardIndex());
+                buildTestList( *m_config, m_tests, m_matches );
             }
 
             Totals execute() {
@@ -194,6 +204,28 @@ namespace Catch {
             }
         }
 
+        int computeExitCode( Totals const& totals,
+                             bool unmatched,
+                             Config const& config ) {
+            if ( unmatched && config.warnAboutUnmatchedTestSpecs() ) {
+                return UnmatchedTestSpecExitCode;
+            }
+
+            if ( totals.testCases.total() == 0
+                && !config.zeroTestsCountAsSuccess() ) {
+                return NoTestsRunExitCode;
+            }
+
+            if ( totals.testCases.total() > 0 &&
+                 totals.testCases.total() == totals.testCases.skipped
+                && !config.zeroTestsCountAsSuccess() ) {
+                return AllTestsSkippedExitCode;
+            }
+
+            if ( totals.assertions.failed ) { return TestFailureExitCode; }
+            return 0;
+        }
+
     } // anon namespace
 
     Session::Session() {
@@ -250,6 +282,8 @@ namespace Catch {
 
     int Session::applyCommandLine( int argc, char const * const * argv ) {
         if ( m_startupExceptions ) { return UnspecifiedErrorExitCode; }
+
+        Detail::Parallel::rememberCommandLine( argc, argv );
 
         auto result = m_cli.parse( Clara::Args( argc, argv ) );
 
@@ -338,6 +372,25 @@ namespace Catch {
     int Session::runInternal() {
         if ( m_startupExceptions ) { return UnspecifiedErrorExitCode; }
 
+        switch ( Detail::Parallel::detectWorkerProcess() ) {
+        case Detail::Parallel::WorkerProcessStatus::Worker:
+            if ( m_configData.filenamesAsTags ) { applyFilenamesAsTags(); }
+            return Detail::Parallel::runWorker( m_configData, m_config );
+        case Detail::Parallel::WorkerProcessStatus::Orphaned:
+#if defined( SIGPIPE )
+            // The coordinator's pipes may already be closed; do not die by
+            // SIGPIPE before reporting the diagnostic and exiting with 1.
+            static_cast<void>( std::signal( SIGPIPE, SIG_IGN ) );
+#endif
+            Catch::cerr()
+                << "Catch2 --parallel: worker process is orphaned (its "
+                   "coordinator is no longer running)\n"
+                << std::flush;
+            return 1;
+        case Detail::Parallel::WorkerProcessStatus::NotWorker:
+            break;
+        }
+
         if (m_configData.showHelp || m_configData.libIdentify) {
             return 0;
         }
@@ -406,6 +459,24 @@ namespace Catch {
                 return 0;
             }
 
+            auto parallelError =
+                Detail::Parallel::validateParallelOptions(
+                    *m_config,
+                    reporter->getPreferences().shouldRedirectStdOut );
+            if ( !parallelError.empty() ) {
+                Catch::cerr() << parallelError << '\n' << std::flush;
+                return UnspecifiedErrorExitCode;
+            }
+
+            if ( m_config->parallelWorkers() > 1 ) {
+                auto result = Detail::Parallel::runParallelTests(
+                    CATCH_MOVE( reporter ), *m_config, &buildTestList );
+                if ( result.fatalError ) { return UnspecifiedErrorExitCode; }
+                tearDownGuardFile( m_config->getExitGuardFilePath() );
+                return computeExitCode(
+                    result.totals, result.hadUnmatchedTestSpecs, *m_config );
+            }
+
             TestGroup tests { CATCH_MOVE(reporter), m_config.get() };
             auto const totals = tests.execute();
 
@@ -413,24 +484,8 @@ namespace Catch {
             // They might've failed, but that would've been reported elsewhere.
             tearDownGuardFile( m_config->getExitGuardFilePath() );
 
-            if ( tests.hadUnmatchedTestSpecs()
-                && m_config->warnAboutUnmatchedTestSpecs() ) {
-                return UnmatchedTestSpecExitCode;
-            }
-
-            if ( totals.testCases.total() == 0
-                && !m_config->zeroTestsCountAsSuccess() ) {
-                return NoTestsRunExitCode;
-            }
-
-            if ( totals.testCases.total() > 0 &&
-                 totals.testCases.total() == totals.testCases.skipped
-                && !m_config->zeroTestsCountAsSuccess() ) {
-                return AllTestsSkippedExitCode;
-            }
-
-            if ( totals.assertions.failed ) { return TestFailureExitCode; }
-            return 0;
+            return computeExitCode(
+                totals, tests.hadUnmatchedTestSpecs(), *m_config );
 
         }
 #if !defined(CATCH_CONFIG_DISABLE_EXCEPTIONS)

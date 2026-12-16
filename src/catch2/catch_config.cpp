@@ -15,6 +15,7 @@
 #include <catch2/internal/catch_test_spec_parser.hpp>
 #include <catch2/interfaces/catch_interfaces_tag_alias_registry.hpp>
 #include <catch2/internal/catch_getenv.hpp>
+#include <catch2/internal/catch_parallel_worker.hpp>
 
 #include <fstream>
 
@@ -123,7 +124,7 @@ namespace Catch {
 
         // Reading bazel env vars can change some parts of the config data,
         // so we have to process the bazel env before acting on the config.
-        if ( enableBazelEnvSupport() ) {
+        if ( enableBazelEnvSupport() && !Detail::Parallel::isWorkerProcess() ) {
             readBazelEnvVars();
         }
 
@@ -212,6 +213,9 @@ namespace Catch {
     bool Config::rngSeedWasFixed() const               { return m_data.rngSeedWasFixed; }
     unsigned int Config::shardCount() const            { return m_data.shardCount; }
     unsigned int Config::shardIndex() const            { return m_data.shardIndex; }
+    unsigned int Config::parallelWorkers() const        { return m_data.parallelWorkers; }
+    unsigned int Config::parallelTimeoutSeconds() const { return m_data.parallelTimeoutSeconds; }
+    ParallelMode Config::parallelMode() const          { return m_data.parallelMode; }
     ColourMode Config::defaultColourMode() const       { return m_data.defaultColourMode; }
     bool Config::shouldDebugBreak() const              { return m_data.shouldDebugBreak; }
     int Config::abortAfter() const                     { return m_data.abortAfter; }
