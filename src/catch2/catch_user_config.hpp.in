@@ -204,6 +204,13 @@
 #    error Cannot force THREAD_SAFE_ASSERTIONS to both ON and OFF
 #endif
 
+#cmakedefine CATCH_CONFIG_PARALLEL_THREADS
+
+#if defined( CATCH_CONFIG_PARALLEL_THREADS ) && \
+    !defined( CATCH_CONFIG_THREAD_SAFE_ASSERTIONS )
+#    error CATCH_CONFIG_PARALLEL_THREADS requires CATCH_CONFIG_THREAD_SAFE_ASSERTIONS
+#endif
+
 
 // ------
 // Simple toggle defines
