@@ -81,6 +81,8 @@ set(TEST_SOURCES
   ${SELF_TEST_DIR}/IntrospectiveTests/Integer.tests.cpp
   ${SELF_TEST_DIR}/IntrospectiveTests/InternalBenchmark.tests.cpp
   ${SELF_TEST_DIR}/IntrospectiveTests/Json.tests.cpp
+  ${SELF_TEST_DIR}/IntrospectiveTests/ParallelFrames.tests.cpp
+  ${SELF_TEST_DIR}/IntrospectiveTests/ParallelMessages.tests.cpp
   ${SELF_TEST_DIR}/IntrospectiveTests/Parse.tests.cpp
   ${SELF_TEST_DIR}/IntrospectiveTests/PartTracker.tests.cpp
   ${SELF_TEST_DIR}/IntrospectiveTests/RandomNumberGeneration.tests.cpp
