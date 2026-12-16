@@ -109,6 +109,8 @@ set(IMPL_HEADERS
   ${SOURCES_DIR}/internal/catch_optional.hpp
   ${SOURCES_DIR}/internal/catch_output_redirect.hpp
   ${SOURCES_DIR}/internal/catch_parallel_messages.hpp
+  ${SOURCES_DIR}/internal/catch_parallel_record.hpp
+  ${SOURCES_DIR}/internal/catch_parallel_replay.hpp
   ${SOURCES_DIR}/internal/catch_parallel_wire.hpp
   ${SOURCES_DIR}/internal/catch_parse_numbers.hpp
   ${SOURCES_DIR}/internal/catch_path_filter.hpp
@@ -198,6 +200,8 @@ set(IMPL_SOURCES
   ${SOURCES_DIR}/internal/catch_message_info.cpp
   ${SOURCES_DIR}/internal/catch_output_redirect.cpp
   ${SOURCES_DIR}/internal/catch_parallel_messages.cpp
+  ${SOURCES_DIR}/internal/catch_parallel_record.cpp
+  ${SOURCES_DIR}/internal/catch_parallel_replay.cpp
   ${SOURCES_DIR}/internal/catch_parallel_wire.cpp
   ${SOURCES_DIR}/internal/catch_parse_numbers.cpp
   ${SOURCES_DIR}/internal/catch_polyfills.cpp

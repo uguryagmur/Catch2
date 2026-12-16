@@ -89,6 +89,8 @@
 #include <catch2/internal/catch_optional.hpp>
 #include <catch2/internal/catch_output_redirect.hpp>
 #include <catch2/internal/catch_parallel_messages.hpp>
+#include <catch2/internal/catch_parallel_record.hpp>
+#include <catch2/internal/catch_parallel_replay.hpp>
 #include <catch2/internal/catch_parallel_wire.hpp>
 #include <catch2/internal/catch_parse_numbers.hpp>
 #include <catch2/internal/catch_path_filter.hpp>
